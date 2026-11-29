@@ -1,0 +1,63 @@
+{
+  "_id": "HooRuffGrit00001",
+  "name": "Grit",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "system": {
+    "identifier": "grit",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "uses": {
+      "max": "min(12, 4 + floor((@classes.ruffian.levels - 1) / 2))",
+      "spent": 4,
+      "recovery": [
+        {
+          "period": "sr",
+          "type": "loseAll"
+        }
+      ]
+    }
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.3.0",
+        "sourceType": "class:ruffian"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "ruffian-grit",
+            "rules": "all"
+          }
+        ],
+        "combat": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "ruffian-grit",
+            "rules": "all"
+          }
+        ],
+        "rest": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "ruffian-grit",
+            "rules": "all"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "_id": "HooRuffPhysiq001",
+  "name": "Intimidating Physique",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "system": {
+    "identifier": "intimidating-physique",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    }
+  },
+  "effects": [
+    {
+      "_id": "HooRuffPhysAE001",
+      "name": "Intimidating Presence",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "system.skills.itm.value",
+            "type": "upgrade",
+            "value": "1",
+            "priority": 40
+          },
+          {
+            "key": "system.skills.itm.bonuses.check",
+            "type": "add",
+            "value": "@abilities.str.mod",
+            "priority": 20
+          }
+        ]
+      }
+    }
+  ],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.3.0",
+        "sourceType": "class:ruffian"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "ruffian-intimidating-physique",
+            "rules": "all"
+          }
+        ]
+      }
+    }
+  }
+}

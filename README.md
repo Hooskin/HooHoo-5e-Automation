@@ -30,7 +30,12 @@ Quick Reflexes works when Midi-QOL marks an actual opportunity attack (`workflow
 
 Optional installer arguments: `physiqueItemId`, `barrageItemId`, `barrageActivityId`. Existing Barrage activities with other consumption targets are not overwritten. A previous configuration is retained for uninstall; if you manually edit Barrage after applying, inspect before removing. No new character or compendium import needed.
 
-Pending: Daunting Presence/Fixated, automated extra attack selection, higher-level Barrage configuration, full CatKit automation compendium and multiplayer tests.
+Pending: automated extra attack selection, higher-level features and multiplayer tests.
 
+## 0.3.0 — Native CAT integration
+Enable HooHoo in CAT's Automation Sources, open the Ruffian's Actor Medkit and use CAT's mass apply / update feature. The compendium registers Grit, Intimidating Physique, Barrage and Daunting Presence using original identifiers, sourceType class:ruffian, and 2024 rules. Back up the actor first: CAT replaces activities, effects and some flags when applying an automation. Grit's existing valid resource and activities are explicitly preserved in preUpdateItem; verify live Grit points after applying. The existing script installer is a legacy fallback for the previous features, not required for native CAT application. Do not run it after applying through CAT.
+
+Daunting Presence: use Bonus Action normally, or accept an automatic proximity saving throw when a creature enters within 5 ft or starts a turn there during the same combat. Failed saves apply a source-specific Fixated effect. It expires at the end of the subsequent target turn; damage to other creatures grants Grit per distinct damaged actor in a workflow. Movement away prompts a warning rather than forcibly reversing the move. The GM adjudicates sight/hearing, forced movement, multi-token actors and edge cases. Outside combat proximity prompts are disabled and bonus-action fixation uses a 6-second fallback. Barrage still uses a native resource cost and the extra attack remains manual. No higher-level or subclass features are added in this release.
+ 
 ## Release
 Increment module.json version and matching versioned download URL. Push to main; workflow validates and publishes new release assets. Existing releases are not overwritten. Use Node 24, actions/checkout@v5 and actions/setup-node@v5. Verify the Actions run before distributing the manifest.

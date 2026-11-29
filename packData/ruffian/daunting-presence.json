@@ -1,0 +1,125 @@
+{
+  "_id": "HooRuffDaunt0001",
+  "name": "Daunting Presence",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "system": {
+    "identifier": "daunting-presence",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "activities": {
+      "HooRuffDauntBA01": {
+        "_id": "HooRuffDauntBA01",
+        "type": "save",
+        "name": "Daunting Presence",
+        "identifier": "daunting-bonus",
+        "activation": {
+          "type": "bonus",
+          "value": 1
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": 60
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        },
+        "save": {
+          "ability": [
+            "cha"
+          ],
+          "dc": {
+            "calculation": "cha"
+          }
+        },
+        "effects": []
+      },
+      "HooRuffDauntPR01": {
+        "_id": "HooRuffDauntPR01",
+        "type": "save",
+        "name": "Proximity Save",
+        "identifier": "daunting-proximity",
+        "activation": {
+          "type": "special",
+          "value": 1
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": 5
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        },
+        "save": {
+          "ability": [
+            "cha"
+          ],
+          "dc": {
+            "calculation": "cha"
+          }
+        },
+        "effects": []
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.3.0",
+        "sourceType": "class:ruffian"
+      },
+      "macros": {
+        "move": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "ruffian-daunting-presence",
+            "rules": "all"
+          }
+        ],
+        "combat": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "ruffian-daunting-presence",
+            "rules": "all"
+          }
+        ],
+        "roll": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "ruffian-daunting-presence",
+            "rules": "all"
+          }
+        ]
+      }
+    }
+  }
+}

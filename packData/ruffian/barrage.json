@@ -1,0 +1,65 @@
+{
+  "_id": "HooRuffBarrag001",
+  "name": "Barrage",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "system": {
+    "identifier": "barrage",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "activities": {
+      "HooRuffBarrage01": {
+        "_id": "HooRuffBarrage01",
+        "type": "utility",
+        "name": "Barrage",
+        "identifier": "barrage",
+        "activation": {
+          "type": "special",
+          "value": 1
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "range": {
+          "units": "self"
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.3.0",
+        "sourceType": "class:ruffian"
+      },
+      "macros": {
+        "item": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "ruffian-barrage",
+            "rules": "all"
+          }
+        ]
+      }
+    }
+  }
+}

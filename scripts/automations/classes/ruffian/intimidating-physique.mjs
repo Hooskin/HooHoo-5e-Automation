@@ -1,4 +1,5 @@
 import {MODULE_ID} from '../../../core/constants.mjs';
+import {isRuffianFeature} from './identity.mjs';
 
 export const PHYSIQUE_ID = 'ruffian-intimidating-physique';
 const effectKey = 'intimidatingPhysique';
@@ -11,7 +12,7 @@ export function isOpportunityAttack(workflow) {
         workflow?.workflowOptions?.['gambits-premades']?.opportunityAttack === true;
 }
 function attack({document: item, workflow}) {
-    if (!isOpportunityAttack(workflow) || !workflow.tracker?.advantage) return;
+    if (!isRuffianFeature(item) || !isOpportunityAttack(workflow) || !workflow.tracker?.advantage) return;
     if (workflow.actor?.uuid !== item.actor?.uuid) return;
     workflow.tracker.advantage.add(PHYSIQUE_ID, item.name);
 }

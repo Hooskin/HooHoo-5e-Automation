@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 — Experimental
+- Native CAT automation compendium for four Ruffian features, class-qualified registration.
+- Daunting Presence proximity and bonus-action saves, source-specific Fixated, Grit gain and movement warning.
+- Protect existing Grit uses and activities during native CAT application.
+- Compile LevelDB compendium in release workflow.
+- No higher-level or subclass automation; runtime tests pending.
+
 ## 0.2.0 — Experimental
 - Intimidating Physique transferable skill effect and CAT Quick Reflexes macro.
 - Barrage native resource consumption configuration at levels 2–8.
