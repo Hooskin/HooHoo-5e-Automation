@@ -1,0 +1,44 @@
+{
+  "_id": "HooBlueDoc000008",
+  "_key": "!items!HooBlueDoc000008",
+  "name": "Goblin's Operations",
+  "type": "spell",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "identifier": "goblins-operations",
+    "description": {
+      "value": "<p>Sleight of Hand and Stealth proficiency. See the <a href=\"https://www.gmbinder.com/share/-LsDqsNbupzeLhkTIcPv/-O04FpzzBWK0W_db9Pmk/source\">FFXIV5E source book</a>.</p>"
+    },
+    "source": {
+      "rules": "2014",
+      "book": "FFXIV5E"
+    },
+    "level": 1,
+    "method": "spell",
+    "prepared": 0,
+    "sourceItem": "class:blue-mage",
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.6.2",
+        "sourceType": "class:blue-mage"
+      },
+      "macros": {
+        "item": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "blue-mage-passive",
+            "rules": "2014"
+          }
+        ]
+      }
+    },
+    "hoohoo-5e-automation": {
+      "blueMageMimicry": "goblins-operations"
+    }
+  }
+}

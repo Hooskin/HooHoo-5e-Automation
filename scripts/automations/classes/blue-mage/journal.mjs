@@ -1,3 +1,4 @@
+import {syncPassives} from './passives.mjs';
 import {syncOpo} from './opo-passive.mjs';
 import {MODULE_ID} from '../../../core/constants.mjs';
 import {CATALOG,BOOK_URL,catalogEntry,capacity,knowledgeAllowance,preparationCost,normalizeName} from './catalog.mjs';
@@ -32,6 +33,7 @@ export async function prepare(actor,ids){
         const updates=list.map(i=>({_id:i.id,'system.prepared':ids.includes(i.id)?preparedValue():unprepared}));
         if(updates.length)await actor.updateEmbeddedDocuments('Item',updates);
         await syncOpo(actor);
+        await syncPassives(actor);
         await actor.setFlag(MODULE_ID,FLAG,{...settings(actor),open:false});
     });
 }
@@ -46,6 +48,7 @@ export async function migrate(actor){
         }
         if(updates.length)await actor.updateEmbeddedDocuments('Item',updates);
         await syncOpo(actor);
+        await syncPassives(actor);
         return updates.length;
     });
 }
@@ -57,7 +60,7 @@ export async function learn(actor,id,reward=false){
         if(known(actor).some(i=>catalogEntry(i)?.id===id))throw Error('Already recorded.');
         if(!reward&&known(actor).filter(i=>i.getFlag(MODULE_ID,'researchReward')!==true).length>=knowledgeAllowance(classLevel(actor)))throw Error('Level-up knowledge allowance reached. GM rewards are separate.');
         let data;
-        if(entry.automated){
+        if(entry.automated||entry.passive){
             const pack=game.packs.get(PACK),index=await pack?.getIndex({fields:['system.identifier']});
             const match=index?.find(i=>i.system.identifier===id);
             const doc=match&&await pack.getDocument(match._id);if(!doc)throw Error('Mimicry compendium unavailable.');

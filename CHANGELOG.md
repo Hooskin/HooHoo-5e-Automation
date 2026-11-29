@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.2
+- Six additional attuned passive mimicries (three partial), CAT records and status-aware effect synchronization.
+- Distinguish partial passive automation in Azure Research Journal.
+
 ## 0.6.1
 - Synchronize Opo-opo's Agility via a non-expiring actor-owned passive effect.
 - Upgrade Athletics and Acrobatics to at least proficiency without modifying base values or overriding expertise.

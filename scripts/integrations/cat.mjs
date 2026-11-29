@@ -1,5 +1,6 @@
 import {subclassMacros,specs,eligible,registerSentryHook} from '../automations/classes/ruffian/subclasses/index.mjs';
 import {blueMageMacros} from '../automations/classes/blue-mage/mimicries.mjs';
+import {PASSIVES} from '../automations/classes/blue-mage/passives.mjs';
 import {blueClass,isPrepared} from '../automations/classes/blue-mage/journal.mjs';
 import {advancedMacros} from '../automations/classes/ruffian/advanced.mjs';
 import {MODULE_ID,TITLE} from '../core/constants.mjs';
@@ -17,7 +18,7 @@ function preserveGrit(item,changes) {
     const id = changes.system.identifier;
     const levels = {grit:1,'intimidating-physique':1,barrage:2,'daunting-presence':2,cooperation:3,'combat-readiness':5,counter:5,'pressure-forms-diamonds':7,resistance:7,'find-weakness':9,'brute-force':11,'grand-entrance':13,'last-stand':15,'bloodcurdling-cry':17,unyielding:20};
     const blueIds=['azure-lore','libra','moogles-pom-cure','zus-sonic-boom','opo-opos-agility','mandragoras-shriek'];
-    if(blueIds.includes(id)){
+    if(blueIds.includes(id)||Object.hasOwn(PASSIVES,id)){
         if(!blueClass(item.actor)){ui.notifications.warn('This automation requires Blue Mage.');return false;}
         if(item.type==='spell'){
             changes.system.prepared=item.system.prepared;

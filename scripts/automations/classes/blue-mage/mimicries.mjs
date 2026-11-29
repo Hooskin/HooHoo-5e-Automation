@@ -1,3 +1,4 @@
+import {passiveMacro} from './passives.mjs';
 import {syncOpo} from './opo-passive.mjs';
 import {MODULE_ID} from '../../../core/constants.mjs';
 import {blueClass,isBlueMage,isPrepared,isMimicry,castingAbility,classLevel,openPreparation} from './journal.mjs';
@@ -97,6 +98,7 @@ async function libra({document:item,workflow}){
 }
 async function longRest({document:item}){if(isBlueMage(item.actor))await openPreparation(item.actor);}
 export const blueMageMacros=[
+    passiveMacro,
     macro('moogles-pom-cure',{roll:[pass('itemPreTargeting',guard),pass('itemRollFinished',pom)]}),
     macro('zus-sonic-boom',{roll:[pass('itemPreTargeting',sonicGuard),pass('itemAttackRollConfig',sonicConfig),pass('itemDamageRollBonuses',sonicDamage),pass('itemRollFinished',sonicEnd)]}),
     macro('mandragoras-shriek',{roll:[pass('itemPreTargeting',guard),pass('itemRollFinished',shriek)]}),

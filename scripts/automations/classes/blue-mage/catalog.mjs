@@ -7,7 +7,9 @@ export const CATALOG=Object.freeze([
     "name": "Adamantoise Shell",
     "level": 3,
     "category": "Defense",
-    "automated": false
+    "automated": true,
+    "passive": true,
+    "automationNote": "AC fixed at 17"
   },
   {
     "id": "ahrimans-gaze",
@@ -21,7 +23,9 @@ export const CATALOG=Object.freeze([
     "name": "Antlion's Antennae",
     "level": 11,
     "category": "Senses",
-    "automated": false
+    "automated": false,
+    "passive": true,
+    "automationNote": "Tremorsense 30 ft; ground contact adjudicated manually"
   },
   {
     "id": "archdemons-abyssal-transfiction",
@@ -42,7 +46,9 @@ export const CATALOG=Object.freeze([
     "name": "Bat's Echolocation",
     "level": 5,
     "category": "Senses",
-    "automated": false
+    "automated": true,
+    "passive": true,
+    "automationNote": "Blindsight 30 ft while not Deafened"
   },
   {
     "id": "behemoths-ecliptic-meteor",
@@ -140,14 +146,18 @@ export const CATALOG=Object.freeze([
     "name": "Goblin's Operations",
     "level": 3,
     "category": "Skills",
-    "automated": false
+    "automated": true,
+    "passive": true,
+    "automationNote": "Sleight of Hand and Stealth proficiency"
   },
   {
     "id": "gremlins-tongue",
     "name": "Gremlin's Tongue",
     "level": 1,
     "category": "Skills",
-    "automated": false
+    "automated": false,
+    "passive": true,
+    "automationNote": "Deception proficiency; Vicious Mockery manual"
   },
   {
     "id": "luminarys-aetheric-mimicry",
@@ -245,7 +255,9 @@ export const CATALOG=Object.freeze([
     "name": "Sahagin's Gills",
     "level": 5,
     "category": "Movement",
-    "automated": false
+    "automated": false,
+    "passive": true,
+    "automationNote": "Swim speed; underwater breathing adjudicated manually"
   },
   {
     "id": "sharks-blood-frenzy",

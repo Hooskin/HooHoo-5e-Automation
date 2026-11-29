@@ -1,0 +1,44 @@
+{
+  "_id": "HooBlueDoc000012",
+  "_key": "!items!HooBlueDoc000012",
+  "name": "Sahagin's Gills",
+  "type": "spell",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "identifier": "sahagins-gills",
+    "description": {
+      "value": "<p>Swim speed; underwater breathing adjudicated manually. See the <a href=\"https://www.gmbinder.com/share/-LsDqsNbupzeLhkTIcPv/-O04FpzzBWK0W_db9Pmk/source\">FFXIV5E source book</a>.</p>"
+    },
+    "source": {
+      "rules": "2014",
+      "book": "FFXIV5E"
+    },
+    "level": 1,
+    "method": "spell",
+    "prepared": 0,
+    "sourceItem": "class:blue-mage",
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.6.2",
+        "sourceType": "class:blue-mage"
+      },
+      "macros": {
+        "item": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "blue-mage-passive",
+            "rules": "2014"
+          }
+        ]
+      }
+    },
+    "hoohoo-5e-automation": {
+      "blueMageMimicry": "sahagins-gills"
+    }
+  }
+}
