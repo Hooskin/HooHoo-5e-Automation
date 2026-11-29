@@ -1,0 +1,102 @@
+{
+  "_id": "HooItemMol000001",
+  "_key": "!items!HooItemMol000001",
+  "name": "Collier du molosse",
+  "type": "equipment",
+  "img": "icons/equipment/neck/necklace-fangs-brown.webp",
+  "system": {
+    "identifier": "collier-du-molosse",
+    "description": {
+      "value": "<p>Le porteur pousse un hurlement surnaturel, amplifié par le collier. La tête spectrale d'un immense molosse libère une onde de choc.</p><p><strong>Hurlement — Daily.</strong> Action bonus, cône de 15 ft. Chaque créature dans le cône effectue une sauvegarde de Force DD 13. Échec : repoussée de 10 ft à l'opposé du porteur. Réussite : aucun effet. Aucun dégât. Une utilisation par cycle Daily ; recharge manuelle en attendant la convention de campagne.</p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2024",
+      "book": "Kovenwald"
+    },
+    "type": {
+      "value": "trinket",
+      "subtype": ""
+    },
+    "properties": [
+      "mgc"
+    ],
+    "equipped": false,
+    "quantity": 1,
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": []
+    },
+    "activities": {
+      "HooItemHow000001": {
+        "_id": "HooItemHow000001",
+        "type": "save",
+        "name": "Hurlement — Daily",
+        "identifier": "hurlement",
+        "activation": {
+          "type": "bonus",
+          "value": 1
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ],
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "range": {
+          "units": "self"
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "choice": false
+          },
+          "template": {
+            "type": "cone",
+            "size": "15",
+            "units": "ft"
+          }
+        },
+        "save": {
+          "ability": [
+            "str"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "13"
+          }
+        },
+        "damage": {
+          "parts": []
+        },
+        "effects": []
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.7.0",
+        "sourceType": "item"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "item-collier-du-molosse",
+            "rules": "all"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import {itemMacros} from '../automations/items/index.mjs';
 import {subclassMacros,specs,eligible,registerSentryHook} from '../automations/classes/ruffian/subclasses/index.mjs';
 import {blueMageMacros} from '../automations/classes/blue-mage/mimicries.mjs';
 import {PASSIVES} from '../automations/classes/blue-mage/passives.mjs';
@@ -16,6 +17,10 @@ function dataRetain(actor,max) { return ruffianLevel(actor)>=5?Math.ceil(max/3):
 function preserveGrit(item,changes) {
     if (!item.actor || changes.flags?.cat?.automation?.source !== MODULE_ID || !changes.system?.identifier) return;
     const id = changes.system.identifier;
+    if (id === 'collier-du-molosse') {
+        if (item.flags.cat?.automation?.source===MODULE_ID && changes.system.uses) changes.system.uses.spent=item.system.uses.spent;
+        return;
+    }
     const levels = {grit:1,'intimidating-physique':1,barrage:2,'daunting-presence':2,cooperation:3,'combat-readiness':5,counter:5,'pressure-forms-diamonds':7,resistance:7,'find-weakness':9,'brute-force':11,'grand-entrance':13,'last-stand':15,'bloodcurdling-cry':17,unyielding:20};
     const blueIds=['azure-lore','libra','moogles-pom-cure','zus-sonic-boom','opo-opos-agility','mandragoras-shriek'];
     if(blueIds.includes(id)||Object.hasOwn(PASSIVES,id)){
@@ -55,7 +60,7 @@ export async function registerCAT() {
         return;
     }
     api.registerSourceName(MODULE_ID,TITLE);
-    for (const macro of [gritMacro,physiqueMacro,dauntingMacro,fixatedMacro,barrageMacro,...advancedMacros,...subclassMacros,...blueMageMacros]) {
+    for (const macro of [gritMacro,physiqueMacro,dauntingMacro,fixatedMacro,barrageMacro,...advancedMacros,...subclassMacros,...blueMageMacros,...itemMacros]) {
         if (api.registerFnMacro(macro)===false) console.error(TITLE+': registration failed: '+macro.identifier);
     }
     Hooks.on('preUpdateItem',preserveGrit);

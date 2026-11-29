@@ -46,5 +46,8 @@ Adds 25 subclass records and CAT macros for Bodyguard, Brawler, Opportunist and 
 ## 0.6.0 — Azure Research Journal (experimental)
 Tidy optional character tab for Blue Mage, 43 book mimicries, knowledge and preparation controls, GM rewards, and CAT records for the four existing Grey mimicries plus Azure Lore and Libra. See docs/blue-mage.md for migration and manual limits.
 
+## 0.7.0 — Objets magiques (experimental)
+Import Collier du molosse from HooHoo — Objets magiques. Equip it and use Hurlement. Place the 15 ft cone and verify all affected targets (including allies); Midi-QOL resolves the fixed Strength DC 13. CAT pushes failed saves 10 ft. One native item use; GM restores it manually until the Daily recharge convention is set. See docs/items.md for test cases and collision/manual fallback.
+
 ## Release
 Increment module.json version and matching versioned download URL. Push to main; workflow validates and publishes new release assets. Existing releases are not overwritten. Use Node 24, actions/checkout@v5 and actions/setup-node@v5. Verify the Actions run before distributing the manifest.

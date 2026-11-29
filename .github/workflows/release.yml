@@ -29,6 +29,7 @@ jobs:
           node scripts/build-packs.mjs
           test -f packs/ruffian/CURRENT
           test -f packs/blue-mage/CURRENT
+          test -f packs/items/CURRENT
       - name: Package and publish a new version
         env:
           GH_TOKEN: ${{ github.token }}

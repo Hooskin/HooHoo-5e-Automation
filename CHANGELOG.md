@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0 — Experimental
+- Add magic equipment compendium and Collier du molosse (Hurlement — Daily).
+- Native cone save and charge expenditure; CAT push on failed saves. Manual Daily recharge pending campaign convention.
+- Runtime verification required.
+
 ## 0.6.2
 - Six additional attuned passive mimicries (three partial), CAT records and status-aware effect synchronization.
 - Distinguish partial passive automation in Azure Research Journal.
