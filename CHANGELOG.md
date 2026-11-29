@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.2
+- Replace actor-owned skill stance effects with native conditional transferable item effects for Opo-opo, Goblin and Gremlin.
+- Migrate old skill effects and add Azure passive repair/diagnostic button.
+
 ## 0.7.1
 - Seven additional Blue Mage combat mimicries, event-driven CAT checks and Queen Hawk linked effects.
 - Preserve intentionally manual Owl, Crab and Mantis; partial implementations marked in Azure.

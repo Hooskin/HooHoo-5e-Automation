@@ -30,7 +30,7 @@ function preserveGrit(item,changes) {
             changes.system.prepared=item.system.prepared;
             changes.system.sourceItem='class:blue-mage';
             if(id==='moogles-pom-cure'&&changes.system.uses)changes.system.uses.spent=item.system.uses.spent;
-            if(id==='opo-opos-agility'&&Array.isArray(changes.effects))for(const e of changes.effects)e.disabled=!isPrepared(item);
+
         }
         return;
     }

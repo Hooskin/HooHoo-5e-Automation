@@ -70,7 +70,7 @@ export async function learn(actor,id,reward=false){
         }
         data.system.prepared=CONFIG.DND5E.spellPreparationStates.unprepared.value;
         data.flags??={};data.flags[MODULE_ID]={...data.flags[MODULE_ID],blueMageMimicry:id,researchReward:reward};
-        for(const e of data.effects??[])e.disabled=true;
+        for(const e of data.effects??[])if(!e.flags?.[MODULE_ID]?.azureSkillPassive)e.disabled=true;
         await actor.createEmbeddedDocuments('Item',[data]);
     });
 }

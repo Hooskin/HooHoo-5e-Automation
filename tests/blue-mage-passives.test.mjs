@@ -19,15 +19,15 @@ test('Passive mechanics use native D&D 5e fields, minimum proficiencies and fixe
     assert.ok(Object.values(PASSIVES).every(s=>s.effectId.length===16));
 });
 test('Only eligible and attuned mimicries grant passive effects; sync is idempotent',async()=>{
-    const g=item('goblins-operations'),t=item('gremlins-tongue'),b=item('bats-echolocation');
+    const g=item('adamantoise-shell'),t=item('gremlins-tongue'),b=item('bats-echolocation');
     const c=cls(3);
     const a={uuid:'Actor.a',type:'character',isOwner:true,items:[c,g,t,b],effects:collection([]),
         async createEmbeddedDocuments(type,entries){this.effects.push(...entries.map(effect));},
         async deleteEmbeddedDocuments(type,ids){this.effects=collection(this.effects.filter(e=>!ids.includes(e.id)));}};
-    assert.deepEqual([...desiredPassives(a).keys()],['goblins-operations','gremlins-tongue']);
+    assert.deepEqual([...desiredPassives(a).keys()],['adamantoise-shell']);
     await Promise.all([syncPassives(a),syncPassives(a)]);
-    assert.equal(a.effects.length,2);
+    assert.equal(a.effects.length,1);
     assert.ok(a.effects.every(e=>e.duration.expiry===null&&e.getFlag(M,'azurePassive')));
-    g.system.prepared=0;await syncPassives(a);assert.equal(a.effects.length,1);
+    g.system.prepared=0;await syncPassives(a);assert.equal(a.effects.length,0);
     a.items=[g,b,t];await syncPassives(a);assert.equal(a.effects.length,0);
 });

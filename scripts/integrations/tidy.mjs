@@ -1,3 +1,5 @@
+import {syncOpo,inspectSkillPassives} from '../automations/classes/blue-mage/opo-passive.mjs';
+import {syncPassives} from '../automations/classes/blue-mage/passives.mjs';
 import {MODULE_ID} from '../core/constants.mjs';
 import {CATALOG,BOOK_URL,catalogEntry,knowledgeAllowance,preparationCost} from '../automations/classes/blue-mage/catalog.mjs';
 import {isBlueMage,classLevel,known,budget,isPrepared,isMimicry,settings,spellEligible,prepare,migrate,learn,openPreparation,registerCustom} from '../automations/classes/blue-mage/journal.mjs';
@@ -18,7 +20,7 @@ function render(actor){
     const row=i=>{const mimic=isMimicry(i),entry=catalogEntry(i),prepared=isPrepared(i);return '<div class="azure-row"><div><button type="button" class="azure-name" data-azure-action="sheet" data-id="'+esc(i.id)+'">'+esc(i.name)+'</button><small>'+ (mimic?'Mimicry · 2':'Spell · 1')+' · '+(entry?.passive?(entry.automated?'Passive effect':'Partial automation'):entry?.partial?'Partial automation':entry?.automated?'CAT automation':mimic?'Manual':'Native')+(i.system.uses?.max>0?' · '+esc(i.system.uses.value)+' / '+esc(i.system.uses.max):'')+'</small></div><input aria-label="Prepare '+esc(i.name)+'" type="checkbox" data-azure-prepare="'+esc(i.id)+'" '+(chosen.has(i.id)?'checked ':'')+(!canEdit||(!chosen.has(i.id)&&(!spellEligible(actor,i)||used+(mimic?2:1)>cap))?'disabled':'')+'>'+(prepared&&i.system.activities?.size?btn('use','Use',i.id,!actor.isOwner):'')+'</div>';};
     return '<div class="hoohoo-azure"><header><i class="fa-solid fa-book-open"></i><div><h2>Azure Research Journal</h2><small>Blue Mage · Level '+level+'</small></div><a href="'+BOOK_URL+'" target="_blank" rel="noopener">Source book</a></header>'+
     '<div class="azure-metrics"><div><small>Preparation</small><strong class="'+(used>cap?'azure-over':'')+'">'+used+' / '+cap+'</strong><progress max="'+cap+'" value="'+Math.min(cap,used)+'"></progress></div><div><small>Level-up knowledge</small><strong>'+items.filter(i=>i.getFlag(MODULE_ID,'researchReward')!==true).length+' / '+knowledgeAllowance(level)+'</strong><small>GM rewards are additional.</small></div></div>'+
-    '<div class="azure-actions">'+(canEdit?btn('apply','Apply preparation','',used>cap)+btn('reset','Reset draft'):'<small>Preparation unlocks after a long rest.</small>')+(gm?btn('unlock','Open preparation')+btn('migrate','Recognize existing Mimicries'):'')+'</div>'+
+    '<div class="azure-actions">'+(canEdit?btn('apply','Apply preparation','',used>cap)+btn('reset','Reset draft'):'<small>Preparation unlocks after a long rest.</small>')+(gm?btn('unlock','Open preparation')+btn('migrate','Recognize existing Mimicries')+btn('repair','Repair passive effects'):'')+'</div>'+
     '<h3>Known Mimicries <span>'+items.filter(isMimicry).length+'</span></h3>'+ (items.filter(isMimicry).map(row).join('')||'<p>No mimicries recorded.</p>')+
     '<h3>Known Spells</h3>'+(items.filter(i=>!isMimicry(i)).map(row).join('')||'<p>No leveled Blue Mage spells recorded.</p>')+
     '<h3>Book catalogue <span>'+CATALOG.length+'</span></h3><div class="azure-filters"><input type="search" placeholder="Search mimicries" data-azure-search value="'+esc(filter.q)+'"><label><input type="checkbox" data-azure-eligible '+(filter.eligible?'checked':'')+'> Eligible only</label></div>'+
@@ -34,6 +36,7 @@ function wire(root,actor){
         try{
             if(action==='sheet'){actor.items.get(id)?.sheet.render(true);return;}
             if(action==='use'){const item=actor.items.get(id);if(!actor.isOwner||!item||!isPrepared(item))return;const acts=[...item.system.activities];if(acts.length===1)await acts[0].use();else item.sheet.render(true);return;}
+            if(action==='repair'&&game.user.isGM&&actor.isOwner){await syncOpo(actor);await syncPassives(actor);console.log('HooHoo | Azure diagnostic',inspectSkillPassives(actor));ui.notifications.info('Azure passive effects reconciled. Diagnostic in console.');}
             if(action==='reset'){draft.delete(actor.uuid);}
             if(action==='apply'){await prepare(actor,[...(draft.get(actor.uuid)??new Set(known(actor).filter(isPrepared).map(i=>i.id)))]);draft.delete(actor.uuid);}
             if(action==='unlock')await openPreparation(actor);

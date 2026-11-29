@@ -1,3 +1,4 @@
+import {SKILL_MIMICRIES,syncOpo} from './opo-passive.mjs';
 import {MODULE_ID} from '../../../core/constants.mjs';
 import {catalogEntry} from './catalog.mjs';
 const KEY='azurePassive';
@@ -85,14 +86,14 @@ export function desiredPassives(actor){
     if(actor?.type!=='character')return desired;
     for(const item of actor.items){
         const id=passiveId(item);
-        if(id&&level>=PASSIVES[id].level&&attuned(item)&&!desired.has(id))desired.set(id,item);
+        if(id&&!Object.hasOwn(SKILL_MIMICRIES,id)&&level>=PASSIVES[id].level&&attuned(item)&&!desired.has(id))desired.set(id,item);
     }
     return desired;
 }
 async function reconcile(actor){
     if(actor?.type!=='character'||!actor.isOwner)return;
     const desired=desiredPassives(actor);
-    const current=actor.effects.filter(managed);
+    const current=actor.effects.filter(e=>managed(e)&&!Object.hasOwn(SKILL_MIMICRIES,e.getFlag(MODULE_ID,KEY)));
     const remove=current.filter(e=>!desired.has(e.getFlag(MODULE_ID,KEY))||e.id!==PASSIVES[e.getFlag(MODULE_ID,KEY)].effectId);
     if(remove.length)await actor.deleteEmbeddedDocuments('ActiveEffect',remove.map(e=>e.id));
     for(const [id,item] of desired){
@@ -129,4 +130,4 @@ export function registerPassiveHooks(){
     });
 }
 export const passiveMacro={source:MODULE_ID,identifier:'blue-mage-passive',rules:'2014',
-    item:['medkit','created','updated'].map(pass=>({pass,macro:({document:item})=>syncPassives(item.actor),priority:50}))};
+    item:['medkit','created','updated'].map(pass=>({pass,macro:async ({document:item})=>{await syncOpo(item.actor);await syncPassives(item.actor);},priority:50}))};

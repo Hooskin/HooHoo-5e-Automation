@@ -19,12 +19,50 @@
     "sourceItem": "class:blue-mage",
     "activities": {}
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "HooBlueGreItem01",
+      "_key": "!items.effects!HooBlueDoc000009.HooBlueGreItem01",
+      "name": "Gremlin's Tongue",
+      "type": "base",
+      "img": "icons/svg/book.svg",
+      "transfer": true,
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "system": {
+        "magical": true,
+        "conditions": "{\"k\":\"sourceItem.prepared\",\"o\":\"in\",\"v\":[1,2]}",
+        "changes": [
+          {
+            "key": "system.skills.dec.value",
+            "type": "upgrade",
+            "value": 1,
+            "phase": "initial",
+            "priority": 40,
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ]
+      },
+      "flags": {
+        "hoohoo-5e-automation": {
+          "azureSkillPassive": "gremlins-tongue",
+          "revision": 2
+        }
+      }
+    }
+  ],
   "flags": {
     "cat": {
       "automation": {
         "source": "hoohoo-5e-automation",
-        "version": "0.6.2",
+        "version": "0.7.2",
         "sourceType": "class:blue-mage"
       },
       "macros": {
