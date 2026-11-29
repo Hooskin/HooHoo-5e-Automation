@@ -19,3 +19,26 @@
 .hoohoo-azure .azure-filters input[type=search] {flex:1;min-width:120px}
 .hoohoo-azure .azure-actions input[type=number] {width:60px}
 .hoohoo-azure .azure-catalog {max-height:340px;overflow:auto}
+
+/* Keep the primary action in view while browsing the journal. */
+.hoohoo-azure .azure-preparation-bar {
+    position:sticky;top:0;z-index:3;display:flex;flex-direction:column;gap:8px;
+    padding:12px;border:1px solid #6592b7;border-radius:8px;
+    background:var(--t5e-color-card, #243544);color:var(--t5e-color-text-default, #edf3f8);
+}
+.hoohoo-azure .azure-preparation-dirty {border:2px solid #d7a650;box-shadow:0 0 0 1px #d7a65044}
+.hoohoo-azure .azure-preparation-status strong {display:block;font-size:1.05rem}
+.hoohoo-azure .azure-preparation-status small {opacity:1;line-height:1.35}
+.hoohoo-azure button.azure-apply {
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:42px;
+    font-size:1rem;font-weight:700;background:#25629e;color:#fff;border:1px solid #85b7e5;
+    border-radius:5px;box-shadow:none;padding:8px 12px;
+}
+.hoohoo-azure button.azure-apply:not(:disabled):hover {background:#3477b7}
+.hoohoo-azure button.azure-apply:disabled {opacity:.5;cursor:not-allowed}
+.hoohoo-azure .azure-preparation-bar [data-azure-action="reset"] {align-self:flex-end;width:auto;min-height:26px}
+.hoohoo-azure .azure-gm-actions {padding:5px 0;opacity:.9}
+.hoohoo-azure .azure-state {display:block;font-size:.75rem;opacity:.75;margin-top:3px}
+.hoohoo-azure .azure-state-active {font-weight:700;opacity:1}
+.hoohoo-azure .azure-state-pending {color:var(--t5e-color-text-default,inherit);font-weight:700;opacity:1}
+.hoohoo-azure .azure-row-pending {border-left:3px solid #d7a650;padding-left:7px}

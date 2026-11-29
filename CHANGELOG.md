@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.3
+- Make Apply preparation a full-width sticky primary action in the Azure journal.
+- Display unsaved changes, pending activation/removal, and actual prepared/attuned states; separate GM tools and prevent repeated apply requests.
+- Confirm successful application with a notification. Preparation rules unchanged.
+
 ## 0.7.2
 - Replace actor-owned skill stance effects with native conditional transferable item effects for Opo-opo, Goblin and Gremlin.
 - Migrate old skill effects and add Azure passive repair/diagnostic button.
