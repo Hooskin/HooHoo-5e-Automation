@@ -1,3 +1,4 @@
+import {syncOpo} from './opo-passive.mjs';
 import {MODULE_ID} from '../../../core/constants.mjs';
 import {CATALOG,BOOK_URL,catalogEntry,capacity,knowledgeAllowance,preparationCost,normalizeName} from './catalog.mjs';
 export const PACK=MODULE_ID+'.blue-mage';
@@ -30,11 +31,7 @@ export async function prepare(actor,ids){
         const unprepared=CONFIG.DND5E.spellPreparationStates.unprepared.value;
         const updates=list.map(i=>({_id:i.id,'system.prepared':ids.includes(i.id)?preparedValue():unprepared}));
         if(updates.length)await actor.updateEmbeddedDocuments('Item',updates);
-        // Only touch the clearly identified Opo-opo effect; preserve other effects.
-        for(const i of list.filter(i=>catalogEntry(i)?.id==='opo-opos-agility')){
-            const effects=i.effects.filter(e=>e.name==='Opo-opo\'s Agility'||e.getFlag(MODULE_ID,'opoAgility'));
-            if(effects.length)await i.updateEmbeddedDocuments('ActiveEffect',effects.map(e=>({_id:e.id,disabled:!ids.includes(i.id)})));
-        }
+        await syncOpo(actor);
         await actor.setFlag(MODULE_ID,FLAG,{...settings(actor),open:false});
     });
 }
@@ -48,6 +45,7 @@ export async function migrate(actor){
             updates.push({_id:i.id,'system.identifier':entry.id,['flags.'+MODULE_ID+'.blueMageMimicry']:entry.id});
         }
         if(updates.length)await actor.updateEmbeddedDocuments('Item',updates);
+        await syncOpo(actor);
         return updates.length;
     });
 }

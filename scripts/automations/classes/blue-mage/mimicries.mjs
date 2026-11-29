@@ -1,3 +1,4 @@
+import {syncOpo} from './opo-passive.mjs';
 import {MODULE_ID} from '../../../core/constants.mjs';
 import {blueClass,isBlueMage,isPrepared,isMimicry,castingAbility,classLevel,openPreparation} from './journal.mjs';
 const U=()=>globalThis.cat.utils;
@@ -76,8 +77,7 @@ async function repeat({document:effect}){
     if(r&&r.total>=threshold){await U().documentUtils.deleteDocument(effect);await immunity(item,a);}
 }
 async function opoSync({document:item}){
-    if(!isBlueMage(item.actor))return;
-    for(const e of item.effects.filter(e=>flag(e,'opoAgility')))if(e.disabled===isPrepared(item))await U().documentUtils.update(e,{disabled:!isPrepared(item)});
+    await syncOpo(item.actor);
 }
 async function libra({document:item,workflow}){
     if(!isBlueMage(item.actor)||workflow.item?.uuid!==item.uuid||targets(workflow).length!==1)return;

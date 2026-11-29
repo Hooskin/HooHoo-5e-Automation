@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.1
+- Synchronize Opo-opo's Agility via a non-expiring actor-owned passive effect.
+- Upgrade Athletics and Acrobatics to at least proficiency without modifying base values or overriding expertise.
+- Disable legacy Opo-only effects; reconcile after attunement changes and CAT application.
+
 ## 0.6.0 — Experimental
 - Azure Research Journal conditional Tidy tab, book catalogue and custom reward registration.
 - Blue Mage 2014 CAT compendium: four mimicries, Azure Lore, Libra.

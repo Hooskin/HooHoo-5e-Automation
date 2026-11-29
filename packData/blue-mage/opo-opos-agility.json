@@ -20,42 +20,12 @@
     "sourceItem": "class:blue-mage",
     "activities": {}
   },
-  "effects": [
-    {
-      "_id": "HooBlueOpoAE0001",
-      "name": "Opo-opo's Agility",
-      "img": "icons/svg/wing.svg",
-      "transfer": true,
-      "disabled": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.skills.ath.value",
-            "type": "upgrade",
-            "value": "1",
-            "priority": 40
-          },
-          {
-            "key": "system.skills.acr.value",
-            "type": "upgrade",
-            "value": "1",
-            "priority": 40
-          }
-        ]
-      },
-      "flags": {
-        "hoohoo-5e-automation": {
-          "opoAgility": true
-        }
-      },
-      "_key": "!items.effects!HooBlueDoc000003.HooBlueOpoAE0001"
-    }
-  ],
+  "effects": [],
   "flags": {
     "cat": {
       "automation": {
         "source": "hoohoo-5e-automation",
-        "version": "0.6.0",
+        "version": "0.6.1",
         "sourceType": "class:blue-mage"
       },
       "macros": {
