@@ -1,0 +1,47 @@
+{
+  "id": "hoohoo-5e-automation",
+  "title": "HooHoo 5e Automation",
+  "description": "Custom D&D 5e automations for Foundry VTT 14, starting with Ruffian.",
+  "version": "0.1.0",
+  "authors": [
+    {
+      "name": "Hooskin"
+    }
+  ],
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14",
+    "maximum": "14"
+  },
+  "esmodules": [
+    "scripts/module.mjs"
+  ],
+  "relationships": {
+    "systems": [
+      {
+        "id": "dnd5e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "6.1.0",
+          "maximum": "6.999"
+        }
+      }
+    ],
+    "requires": [
+      {
+        "id": "cat",
+        "type": "module"
+      },
+      {
+        "id": "midi-qol",
+        "type": "module",
+        "compatibility": {
+          "minimum": "14.7.0"
+        }
+      }
+    ]
+  },
+  "url": "https://github.com/Hooskin/HooHoo-5e-Automation",
+  "manifest": "https://github.com/Hooskin/HooHoo-5e-Automation/releases/latest/download/module.json",
+  "download": "https://github.com/Hooskin/HooHoo-5e-Automation/releases/download/v0.1.0/hoohoo-5e-automation.zip"
+}
