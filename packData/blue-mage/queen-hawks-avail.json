@@ -1,0 +1,97 @@
+{
+  "_id": "HooBlueDoc000019",
+  "_key": "!items!HooBlueDoc000019",
+  "name": "Queen Hawk's Avail",
+  "type": "spell",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "identifier": "queen-hawks-avail",
+    "description": {
+      "value": "<p>See the <a href=\"https://www.gmbinder.com/share/-LsDqsNbupzeLhkTIcPv/-O04FpzzBWK0W_db9Pmk/source\">FFXIV5E source book</a>.</p>"
+    },
+    "source": {
+      "rules": "2014",
+      "book": "FFXIV5E"
+    },
+    "level": 1,
+    "method": "spell",
+    "prepared": 0,
+    "sourceItem": "class:blue-mage",
+    "activities": {
+      "HooBlueAct000007": {
+        "_id": "HooBlueAct000007",
+        "name": "Form Bond",
+        "identifier": "queen-hawk-bond",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "range": {
+          "units": "spec",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        }
+      },
+      "HooBlueAct000008": {
+        "_id": "HooBlueAct000008",
+        "name": "Dismiss Bond",
+        "identifier": "queen-hawk-dismiss",
+        "type": "utility",
+        "activation": {
+          "type": "special",
+          "value": 1
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "range": {
+          "units": "self"
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.7.1",
+        "sourceType": "class:blue-mage"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "blue-mage-queen-hawks-avail",
+            "rules": "2014"
+          }
+        ]
+      }
+    },
+    "hoohoo-5e-automation": {
+      "blueMageMimicry": "queen-hawks-avail"
+    }
+  }
+}

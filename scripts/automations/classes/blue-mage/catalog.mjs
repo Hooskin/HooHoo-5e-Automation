@@ -220,14 +220,16 @@ export const CATALOG=Object.freeze([
     "name": "Namazu's Tingle",
     "level": 3,
     "category": "Attacks",
-    "automated": false
+    "automated": false,
+    "partial": true
   },
   {
     "id": "ochus-stench",
     "name": "Ochu's Stench",
     "level": 1,
     "category": "Control",
-    "automated": false
+    "automated": false,
+    "partial": true
   },
   {
     "id": "opo-opos-agility",
@@ -248,7 +250,8 @@ export const CATALOG=Object.freeze([
     "name": "Queen Hawk's Avail",
     "level": 7,
     "category": "Support",
-    "automated": false
+    "automated": false,
+    "partial": true
   },
   {
     "id": "sahagins-gills",
@@ -264,7 +267,7 @@ export const CATALOG=Object.freeze([
     "name": "Shark's Blood Frenzy",
     "level": 11,
     "category": "Attacks",
-    "automated": false
+    "automated": true
   },
   {
     "id": "spiders-climb",
@@ -285,14 +288,15 @@ export const CATALOG=Object.freeze([
     "name": "Tonberry's Grudge",
     "level": 9,
     "category": "Damage",
-    "automated": false
+    "automated": true
   },
   {
     "id": "undeads-touch",
     "name": "Undead's Touch",
     "level": 1,
     "category": "Attacks",
-    "automated": false
+    "automated": false,
+    "partial": true
   },
   {
     "id": "wamouras-exuviation",
@@ -306,7 +310,7 @@ export const CATALOG=Object.freeze([
     "name": "Wolf's Tactics",
     "level": 7,
     "category": "Attacks",
-    "automated": false
+    "automated": true
   },
   {
     "id": "zus-sonic-boom",

@@ -60,7 +60,7 @@ export async function learn(actor,id,reward=false){
         if(known(actor).some(i=>catalogEntry(i)?.id===id))throw Error('Already recorded.');
         if(!reward&&known(actor).filter(i=>i.getFlag(MODULE_ID,'researchReward')!==true).length>=knowledgeAllowance(classLevel(actor)))throw Error('Level-up knowledge allowance reached. GM rewards are separate.');
         let data;
-        if(entry.automated||entry.passive){
+        if(entry.automated||entry.passive||entry.partial){
             const pack=game.packs.get(PACK),index=await pack?.getIndex({fields:['system.identifier']});
             const match=index?.find(i=>i.system.identifier===id);
             const doc=match&&await pack.getDocument(match._id);if(!doc)throw Error('Mimicry compendium unavailable.');

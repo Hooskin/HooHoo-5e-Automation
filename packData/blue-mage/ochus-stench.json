@@ -1,0 +1,51 @@
+{
+  "_id": "HooBlueDoc000015",
+  "_key": "!items!HooBlueDoc000015",
+  "name": "Ochu's Stench",
+  "type": "spell",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "identifier": "ochus-stench",
+    "description": {
+      "value": "<p>See the <a href=\"https://www.gmbinder.com/share/-LsDqsNbupzeLhkTIcPv/-O04FpzzBWK0W_db9Pmk/source\">FFXIV5E source book</a>.</p>"
+    },
+    "source": {
+      "rules": "2014",
+      "book": "FFXIV5E"
+    },
+    "level": 1,
+    "method": "spell",
+    "prepared": 0,
+    "sourceItem": "class:blue-mage",
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.7.1",
+        "sourceType": "class:blue-mage"
+      },
+      "macros": {
+        "combat": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "blue-mage-ochus-stench",
+            "rules": "2014"
+          }
+        ],
+        "move": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "blue-mage-ochus-stench",
+            "rules": "2014"
+          }
+        ]
+      }
+    },
+    "hoohoo-5e-automation": {
+      "blueMageMimicry": "ochus-stench"
+    }
+  }
+}

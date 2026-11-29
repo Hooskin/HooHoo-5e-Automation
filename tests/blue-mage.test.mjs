@@ -6,7 +6,8 @@ import {readFileSync,readdirSync} from 'node:fs';
 test('Full source-revision mimicry catalogue, unique keys and CAT and passive implementations',()=>{
     assert.equal(CATALOG.length,43);
     assert.equal(new Set(CATALOG.map(e=>e.id)).size,CATALOG.length);
-    assert.equal(CATALOG.filter(e=>e.automated).length,7);
+    assert.equal(CATALOG.filter(e=>e.automated).length,10);
+    assert.equal(CATALOG.filter(e=>e.partial).length,4);
     assert.equal(CATALOG.filter(e=>e.passive).length,6);
     assert.equal(catalogEntry({type:'spell',name:"Moogle's Pom Cure",system:{identifier:'new-spell',sourceItem:'class:blue-mage'}}).id,'moogles-pom-cure');
     assert.equal(catalogEntry({type:'spell',name:"Moogle's Pom Cure",system:{identifier:'new-spell',sourceItem:'class:wizard'}}),undefined);

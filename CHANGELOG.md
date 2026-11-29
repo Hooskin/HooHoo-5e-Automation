@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.1
+- Seven additional Blue Mage combat mimicries, event-driven CAT checks and Queen Hawk linked effects.
+- Preserve intentionally manual Owl, Crab and Mantis; partial implementations marked in Azure.
+
 ## 0.7.0 — Experimental
 - Add magic equipment compendium and Collier du molosse (Hurlement — Daily).
 - Native cone save and charge expenditure; CAT push on failed saves. Manual Daily recharge pending campaign convention.
