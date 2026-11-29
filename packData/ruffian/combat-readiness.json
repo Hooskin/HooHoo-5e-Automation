@@ -1,0 +1,32 @@
+{
+  "_id": "HooRuffAdv000002",
+  "_key": "!items!HooRuffAdv000002",
+  "name": "Combat Readiness",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "system": {
+    "identifier": "combat-readiness",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.4.0",
+        "sourceType": "class:ruffian"
+      },
+      "macros": {}
+    }
+  }
+}

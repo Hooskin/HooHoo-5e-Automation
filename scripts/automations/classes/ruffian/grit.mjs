@@ -72,7 +72,8 @@ async function turnStart(scope) {
 async function rest(scope) {
     const data = getGrit(scope);
     if (!data) return;
-    await utils().documentUtils.update(data.item, {'system.uses.spent': data.maximum, [counter]: 0});
+    const retain = data.level >= 5 ? Math.ceil(data.maximum / 3) : 0;
+    await utils().documentUtils.update(data.item, {'system.uses.spent': data.maximum - retain, [counter]: 0});
 }
 
 export const gritMacro = {

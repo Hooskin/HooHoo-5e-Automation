@@ -1,0 +1,40 @@
+{
+  "_id": "HooRuffAdv000006",
+  "_key": "!items!HooRuffAdv000006",
+  "name": "Find Weakness",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "system": {
+    "identifier": "find-weakness",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.4.0",
+        "sourceType": "class:ruffian"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "ruffian-find-weakness",
+            "rules": "all"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -6,7 +6,7 @@ export function barrageCost(extraAttacks, level) {
     return extraAttacks * 2;
 }
 export async function configureBarrage(item, grit, level, {activityId} = {}) {
-    if (level < 2 || level >= 9) throw new Error('Automatic Barrage configuration currently supports levels 2–8 only.');
+    if (level < 2 || level > 20) throw new Error('Invalid Ruffian level.');
     const activities = [...item.system.activities].filter(a => a.type === 'utility' &&
         (!activityId || a.id === activityId));
     if (activities.length !== 1) throw new Error('Barrage needs exactly one Utility activity (or specify barrageActivityId).');
@@ -19,13 +19,13 @@ export async function configureBarrage(item, grit, level, {activityId} = {}) {
         throw new Error('Barrage already has other consumption targets; no changes made.');
     }
     const after = foundry.utils.deepClone(before);
-    after.targets = [{type: 'itemUses', target: grit.id, value: String(barrageCost(1, level))}];
-    after.scaling = {...after.scaling, allowed: false};
+    after.targets = [{type: 'itemUses', target: grit.id, value: '2', scaling: {mode: 'amount', formula: '2'}}];
+    after.scaling = {...after.scaling, allowed: true, max: '@scale.ruffian.barrage-attacks'};
     const path = 'system.activities.' + activity.id + '.consumption';
     const backup = item.getFlag(MODULE_ID, backupKey);
     if (backup && backup.activityId !== activity.id) throw new Error('Another Barrage activity is already configured.');
     await item.update({[path]: after,
-        ['flags.' + MODULE_ID + '.' + backupKey]: {activityId: activity.id, before: backup?.before ?? before}});
+        ['flags.' + MODULE_ID + '.' + backupKey]: {activityId: activity.id, gritId: grit.id, before: backup?.before ?? before}});
     return activity;
 }
 export async function removeBarrage(item) {
@@ -35,7 +35,7 @@ export async function removeBarrage(item) {
     if (!activity) return;
     const targets = activity.toObject().consumption?.targets ?? [];
     if (targets.length !== 1 || targets[0].type !== 'itemUses' || String(targets[0].value) !== '2' ||
-        activity.consumption?.scaling?.allowed) {
+        targets[0].target !== backup.gritId) {
         ui.notifications.warn('HooHoo: Barrage was edited after installation; leaving consumption untouched.');
         return;
     }

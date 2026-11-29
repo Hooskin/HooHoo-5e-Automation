@@ -1,0 +1,54 @@
+{
+  "_id": "HooRuffAdv000001",
+  "_key": "!items!HooRuffAdv000001",
+  "name": "Cooperation",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "system": {
+    "identifier": "cooperation",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.4.0",
+        "sourceType": "class:ruffian"
+      },
+      "macros": {
+        "check": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "ruffian-cooperation",
+            "rules": "all"
+          }
+        ],
+        "skill": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "ruffian-cooperation",
+            "rules": "all"
+          }
+        ],
+        "tool": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "ruffian-cooperation",
+            "rules": "all"
+          }
+        ]
+      }
+    }
+  }
+}

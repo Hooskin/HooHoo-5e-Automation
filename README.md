@@ -37,5 +37,8 @@ Enable HooHoo in CAT's Automation Sources, open the Ruffian's Actor Medkit and u
 
 Daunting Presence: use Bonus Action normally, or accept an automatic proximity saving throw when a creature enters within 5 ft or starts a turn there during the same combat. Failed saves apply a source-specific Fixated effect. It expires at the end of the subsequent target turn; damage to other creatures grants Grit per distinct damaged actor in a workflow. Movement away prompts a warning rather than forcibly reversing the move. The GM adjudicates sight/hearing, forced movement, multi-token actors and edge cases. Outside combat proximity prompts are disabled and bonus-action fixation uses a 6-second fallback. Barrage still uses a native resource cost and the extra attack remains manual. No higher-level or subclass features are added in this release.
  
+## 0.4.0 — Main class through level 20 (experimental)
+Apply through CAT Actor Medkit. Existing Grit and Barrage receive an update; higher-level features appear when their matching class feats are present. Back up the actor. Combat Readiness is part of Grit rest handling; remove any legacy duplicate enchantment if needed. Barrage uses the imported Ruffian barrage-attacks scale for native consumption. Advanced effects and high-level workflows are untested in Foundry. See docs/ruffian-advanced.md for manual boundaries and test cases.
+
 ## Release
 Increment module.json version and matching versioned download URL. Push to main; workflow validates and publishes new release assets. Existing releases are not overwritten. Use Node 24, actions/checkout@v5 and actions/setup-node@v5. Verify the Actions run before distributing the manifest.

@@ -7,7 +7,7 @@ async function configure({document:item}) {
     if (!isRuffianFeature(item,2)) return;
     const level = ruffianLevel(item.actor);
     const grit = findGrit(item.actor);
-    if (!grit || level>=9) return ui.notifications.warn('HooHoo: configure Barrage manually without a unique Grit item or at level 9+.');
+    if (!grit) return ui.notifications.warn('HooHoo: Barrage requires a unique Grit item.');
     try { await configureBarrage(item,grit,level); }
     catch (error) { ui.notifications.warn('HooHoo Barrage: '+error.message); }
 }

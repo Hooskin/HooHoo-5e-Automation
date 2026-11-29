@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 — Experimental
+- Native CAT records for the remaining base Ruffian features, levels 3–20.
+- Shared Grit resource helpers; Combat Readiness rest handling and Barrage scaling.
+- Advanced CAT macros with explicit manual fallbacks; see docs/ruffian-advanced.md.
+- Runtime testing required; subclasses not included.
+
 ## 0.3.0 — Experimental
 - Native CAT automation compendium for four Ruffian features, class-qualified registration.
 - Daunting Presence proximity and bonus-action saves, source-specific Fixated, Grit gain and movement warning.

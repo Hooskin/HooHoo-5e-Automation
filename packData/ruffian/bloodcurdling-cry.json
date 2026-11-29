@@ -1,0 +1,89 @@
+{
+  "_id": "HooRuffAdv000010",
+  "_key": "!items!HooRuffAdv000010",
+  "name": "Bloodcurdling Cry",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "system": {
+    "identifier": "bloodcurdling-cry",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "uses": {
+      "max": "max(1, @abilities.cha.mod)",
+      "spent": 0,
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "activities": {
+      "HooRuffCry000001": {
+        "_id": "HooRuffCry000001",
+        "type": "save",
+        "name": "Bloodcurdling Cry",
+        "identifier": "bloodcurdling-cry",
+        "activation": {
+          "type": "bonus",
+          "value": 1
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1"
+            }
+          ]
+        },
+        "range": {
+          "units": "ft",
+          "value": 60
+        },
+        "target": {
+          "affects": {
+            "type": "creature"
+          }
+        },
+        "save": {
+          "ability": [
+            "wis"
+          ],
+          "dc": {
+            "calculation": "cha"
+          }
+        },
+        "effects": []
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.4.0",
+        "sourceType": "class:ruffian"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "ruffian-bloodcurdling-cry",
+            "rules": "all"
+          }
+        ]
+      }
+    }
+  }
+}

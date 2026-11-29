@@ -1,0 +1,70 @@
+{
+  "_id": "HooRuffAdv000005",
+  "_key": "!items!HooRuffAdv000005",
+  "name": "Resistance",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "system": {
+    "identifier": "resistance",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "activities": {
+      "HooRuffResist001": {
+        "_id": "HooRuffResist001",
+        "type": "utility",
+        "name": "Resistance (manual condition)",
+        "identifier": "resistance-manual",
+        "activation": {
+          "type": "special",
+          "value": 1
+        },
+        "consumption": {
+          "targets": []
+        },
+        "range": {
+          "units": "self"
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.4.0",
+        "sourceType": "class:ruffian"
+      },
+      "macros": {
+        "save": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "ruffian-resistance",
+            "rules": "all"
+          }
+        ],
+        "roll": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "ruffian-resistance",
+            "rules": "all"
+          }
+        ]
+      }
+    }
+  }
+}

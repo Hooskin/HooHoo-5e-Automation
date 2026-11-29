@@ -1,0 +1,50 @@
+{
+  "_id": "HooRuffAdv000011",
+  "_key": "!items!HooRuffAdv000011",
+  "name": "Unyielding",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "system": {
+    "identifier": "unyielding",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [
+        {
+          "period": "sr",
+          "type": "recoverAll"
+        }
+      ]
+    }
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.4.0",
+        "sourceType": "class:ruffian"
+      },
+      "macros": {
+        "combat": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "ruffian-unyielding",
+            "rules": "all"
+          }
+        ]
+      }
+    }
+  }
+}

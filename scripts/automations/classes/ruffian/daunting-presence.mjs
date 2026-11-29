@@ -57,7 +57,7 @@ async function moved({document:item,token,origin}) {
 }
 async function start({document:item,token}) { await promptSave(item,token); }
 
-async function applyFixated({document:item,workflow}) {
+export async function applyFixated({document:item,workflow}) {
     if (!isRuffianFeature(item,2) || workflow.item?.uuid !== item.uuid || workflow.activity?.type !== 'save') return;
     const token = workflow.token?.document;
     if (!token) return;
