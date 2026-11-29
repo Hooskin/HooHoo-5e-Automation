@@ -43,5 +43,8 @@ Apply through CAT Actor Medkit. Existing Grit and Barrage receive an update; hig
 ## 0.5.0 — Four Ruffian creeds (experimental)
 Adds 25 subclass records and CAT macros for Bodyguard, Brawler, Opportunist and Sentry. Expertise remains native. Apply matching features using CAT Actor Medkit. See docs/ruffian-subclasses.md for exact manual boundaries and verification requirements. The imported class/subclass identifiers must match CAT's source keys.
  
+## 0.6.0 — Azure Research Journal (experimental)
+Tidy optional character tab for Blue Mage, 43 book mimicries, knowledge and preparation controls, GM rewards, and CAT records for the four existing Grey mimicries plus Azure Lore and Libra. See docs/blue-mage.md for migration and manual limits.
+
 ## Release
 Increment module.json version and matching versioned download URL. Push to main; workflow validates and publishes new release assets. Existing releases are not overwritten. Use Node 24, actions/checkout@v5 and actions/setup-node@v5. Verify the Actions run before distributing the manifest.

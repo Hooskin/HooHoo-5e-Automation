@@ -1,0 +1,21 @@
+.hoohoo-azure {display:flex;flex-direction:column;gap:10px;padding:10px;min-width:0}
+.hoohoo-azure header {display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--t5e-color-border, #6685a3);border-radius:6px}
+.hoohoo-azure header>i {font-size:1.6rem;color:#6ba7cf}
+.hoohoo-azure header>div {flex:1;min-width:0}
+.hoohoo-azure h2,.hoohoo-azure h3 {margin:0}
+.hoohoo-azure h3 {display:flex;justify-content:space-between;border-bottom:1px solid var(--t5e-color-border,#6685a3);padding:4px 0}
+.hoohoo-azure h3 span {font-size:.8em;font-weight:normal}
+.hoohoo-azure small {display:block;opacity:.75;font-size:.8em}
+.hoohoo-azure .azure-metrics {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hoohoo-azure .azure-metrics>div {border:1px solid var(--t5e-color-border,#6685a3);border-radius:6px;padding:10px;display:flex;flex-direction:column;gap:3px}
+.hoohoo-azure .azure-metrics strong {font-size:1.5em}
+.hoohoo-azure progress {width:100%;height:9px;accent-color:#578dcc}
+.hoohoo-azure .azure-over {color:#c85a5a}
+.hoohoo-azure .azure-row {display:flex;align-items:center;gap:8px;padding:6px;border-bottom:1px solid var(--t5e-color-border,#6685a344)}
+.hoohoo-azure .azure-row>div {flex:1;min-width:0;overflow-wrap:anywhere}
+.hoohoo-azure .azure-row button,.hoohoo-azure .azure-actions button {width:auto;flex:0 0 auto;min-height:24px;padding:2px 8px}
+.hoohoo-azure .azure-row .azure-name {text-align:left;border:0;background:none;padding:0;font-weight:600;white-space:normal;height:auto}
+.hoohoo-azure .azure-actions,.hoohoo-azure .azure-filters {display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hoohoo-azure .azure-filters input[type=search] {flex:1;min-width:120px}
+.hoohoo-azure .azure-actions input[type=number] {width:60px}
+.hoohoo-azure .azure-catalog {max-height:340px;overflow:auto}

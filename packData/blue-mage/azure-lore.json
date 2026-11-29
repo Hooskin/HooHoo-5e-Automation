@@ -1,0 +1,42 @@
+{
+  "_id": "HooBlueDoc000005",
+  "_key": "!items!HooBlueDoc000005",
+  "name": "Azure Lore",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "identifier": "azure-lore",
+    "description": {
+      "value": "<p>See the <a href=\"https://www.gmbinder.com/share/-LsDqsNbupzeLhkTIcPv/-O04FpzzBWK0W_db9Pmk/source\">FFXIV5E source book</a>.</p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2014",
+      "book": "FFXIV5E"
+    },
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.6.0",
+        "sourceType": "class:blue-mage"
+      },
+      "macros": {
+        "rest": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "blue-mage-azure-lore",
+            "rules": "2014"
+          }
+        ]
+      }
+    }
+  }
+}

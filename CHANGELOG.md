@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 — Experimental
+- Azure Research Journal conditional Tidy tab, book catalogue and custom reward registration.
+- Blue Mage 2014 CAT compendium: four mimicries, Azure Lore, Libra.
+- Preserve existing healing pool and spell preparation during CAT application.
+- Native spell preparation remains accessible; live testing required.
+
 ## 0.5.0 — Experimental
 - Four Ruffian creeds, 25 CAT compendium records.
 - Protection shares Grit damage reduction uses.

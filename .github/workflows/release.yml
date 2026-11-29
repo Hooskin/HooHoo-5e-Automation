@@ -28,6 +28,7 @@ jobs:
           npm install --no-save --package-lock=false @foundryvtt/foundryvtt-cli@1.0.4
           node scripts/build-packs.mjs
           test -f packs/ruffian/CURRENT
+          test -f packs/blue-mage/CURRENT
       - name: Package and publish a new version
         env:
           GH_TOKEN: ${{ github.token }}
@@ -39,5 +40,5 @@ jobs:
             echo "Release $tag already exists; increment module.json version for a new release."
             exit 0
           fi
-          zip -qr hoohoo-5e-automation.zip module.json scripts README.md CHANGELOG.md docs packs
+          zip -qr hoohoo-5e-automation.zip module.json scripts README.md CHANGELOG.md docs packs styles
           gh release create "$tag" module.json hoohoo-5e-automation.zip --target "$GITHUB_SHA" --title "$tag" --generate-notes --latest

@@ -1,0 +1,108 @@
+{
+  "_id": "HooBlueDoc000004",
+  "_key": "!items!HooBlueDoc000004",
+  "name": "Mandragora's Shriek",
+  "type": "spell",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "identifier": "mandragoras-shriek",
+    "description": {
+      "value": "<p>See the <a href=\"https://www.gmbinder.com/share/-LsDqsNbupzeLhkTIcPv/-O04FpzzBWK0W_db9Pmk/source\">FFXIV5E source book</a>.</p>",
+      "chat": ""
+    },
+    "source": {
+      "rules": "2014",
+      "book": "FFXIV5E"
+    },
+    "level": 1,
+    "method": "spell",
+    "prepared": 0,
+    "sourceItem": "class:blue-mage",
+    "activities": {
+      "HooBlueAct000004": {
+        "_id": "HooBlueAct000004",
+        "name": "Shriek (Action)",
+        "identifier": "shriek-action",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "range": {
+          "units": "self"
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "choice": true
+          },
+          "template": {
+            "type": "radius",
+            "size": "20",
+            "units": "ft"
+          }
+        }
+      },
+      "HooBlueAct000005": {
+        "_id": "HooBlueAct000005",
+        "name": "Shriek (Reaction)",
+        "identifier": "shriek-reaction",
+        "type": "utility",
+        "activation": {
+          "type": "reaction",
+          "value": 1
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "range": {
+          "units": "self"
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "choice": true
+          },
+          "template": {
+            "type": "radius",
+            "size": "20",
+            "units": "ft"
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.6.0",
+        "sourceType": "class:blue-mage"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "blue-mage-mandragoras-shriek",
+            "rules": "2014"
+          }
+        ]
+      }
+    },
+    "hoohoo-5e-automation": {
+      "blueMageMimicry": "mandragoras-shriek"
+    }
+  }
+}

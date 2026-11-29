@@ -1,4 +1,6 @@
 import {subclassMacros,specs,eligible,registerSentryHook} from '../automations/classes/ruffian/subclasses/index.mjs';
+import {blueMageMacros} from '../automations/classes/blue-mage/mimicries.mjs';
+import {blueClass,isPrepared} from '../automations/classes/blue-mage/journal.mjs';
 import {advancedMacros} from '../automations/classes/ruffian/advanced.mjs';
 import {MODULE_ID,TITLE} from '../core/constants.mjs';
 import {gritMacro,physiqueMacro,applyRuffian,removeRuffian} from '../automations/classes/ruffian/index.mjs';
@@ -14,6 +16,17 @@ function preserveGrit(item,changes) {
     if (!item.actor || changes.flags?.cat?.automation?.source !== MODULE_ID || !changes.system?.identifier) return;
     const id = changes.system.identifier;
     const levels = {grit:1,'intimidating-physique':1,barrage:2,'daunting-presence':2,cooperation:3,'combat-readiness':5,counter:5,'pressure-forms-diamonds':7,resistance:7,'find-weakness':9,'brute-force':11,'grand-entrance':13,'last-stand':15,'bloodcurdling-cry':17,unyielding:20};
+    const blueIds=['azure-lore','libra','moogles-pom-cure','zus-sonic-boom','opo-opos-agility','mandragoras-shriek'];
+    if(blueIds.includes(id)){
+        if(!blueClass(item.actor)){ui.notifications.warn('This automation requires Blue Mage.');return false;}
+        if(item.type==='spell'){
+            changes.system.prepared=item.system.prepared;
+            changes.system.sourceItem='class:blue-mage';
+            if(id==='moogles-pom-cure'&&changes.system.uses)changes.system.uses.spent=item.system.uses.spent;
+            if(id==='opo-opos-agility'&&Array.isArray(changes.effects))for(const e of changes.effects)e.disabled=!isPrepared(item);
+        }
+        return;
+    }
     if (!levels[id] && !specs[id]) return;
     if (specs[id] ? !eligible(item,id) : !isRuffianFeature(item,levels[id])) {
         ui.notifications.warn('HooHoo: this automation requires a Ruffian feature.');
@@ -41,7 +54,7 @@ export async function registerCAT() {
         return;
     }
     api.registerSourceName(MODULE_ID,TITLE);
-    for (const macro of [gritMacro,physiqueMacro,dauntingMacro,fixatedMacro,barrageMacro,...advancedMacros,...subclassMacros]) {
+    for (const macro of [gritMacro,physiqueMacro,dauntingMacro,fixatedMacro,barrageMacro,...advancedMacros,...subclassMacros,...blueMageMacros]) {
         if (api.registerFnMacro(macro)===false) console.error(TITLE+': registration failed: '+macro.identifier);
     }
     Hooks.on('preUpdateItem',preserveGrit);
