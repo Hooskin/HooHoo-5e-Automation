@@ -1,0 +1,65 @@
+{
+  "_id": "HooRuffSub000015",
+  "_key": "!items!HooRuffSub000015",
+  "name": "Pain In the Ass",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "system": {
+    "identifier": "pain-in-the-ass",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "activities": {
+      "HooSubAct0000015": {
+        "_id": "HooSubAct0000015",
+        "type": "utility",
+        "name": "Pain In the Ass",
+        "identifier": "pain-in-the-ass",
+        "activation": {
+          "type": "bonus",
+          "value": 1
+        },
+        "consumption": {
+          "targets": []
+        },
+        "range": {
+          "units": "ft",
+          "value": 5
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.5.0",
+        "sourceType": "subclass:ruffian-creed-opportunist"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "ruffian-pain-in-the-ass",
+            "rules": "all"
+          }
+        ]
+      }
+    }
+  }
+}

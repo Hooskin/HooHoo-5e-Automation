@@ -1,0 +1,40 @@
+{
+  "_id": "HooRuffSub000001",
+  "_key": "!items!HooRuffSub000001",
+  "name": "Protection",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "system": {
+    "identifier": "protection",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.5.0",
+        "sourceType": "subclass:ruffian-creed-bodyguard"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "ruffian-protection",
+            "rules": "all"
+          }
+        ]
+      }
+    }
+  }
+}

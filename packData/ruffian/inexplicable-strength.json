@@ -1,0 +1,63 @@
+{
+  "_id": "HooRuffSub000010",
+  "_key": "!items!HooRuffSub000010",
+  "name": "Inexplicable Strength",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "system": {
+    "identifier": "inexplicable-strength",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "activities": {
+      "HooSubAct0000010": {
+        "_id": "HooSubAct0000010",
+        "type": "utility",
+        "name": "Inexplicable Strength",
+        "identifier": "inexplicable-strength",
+        "activation": {
+          "type": "special",
+          "value": 1
+        },
+        "consumption": {
+          "targets": []
+        },
+        "range": {
+          "units": "self"
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.5.0",
+        "sourceType": "subclass:ruffian-creed-brawler"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "ruffian-inexplicable-strength",
+            "rules": "all"
+          }
+        ]
+      }
+    }
+  }
+}

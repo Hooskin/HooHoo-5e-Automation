@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 — Experimental
+- Four Ruffian creeds, 25 CAT compendium records.
+- Protection shares Grit damage reduction uses.
+- Shared expenditure event for Sentry Encouragement.
+- Fix Find Weakness damage cancellation utility.
+- Manual boundaries documented; Foundry runtime verification required.
+
 ## 0.4.0 — Experimental
 - Native CAT records for the remaining base Ruffian features, levels 3–20.
 - Shared Grit resource helpers; Combat Readiness rest handling and Barrage scaling.

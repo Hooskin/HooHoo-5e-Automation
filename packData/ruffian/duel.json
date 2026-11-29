@@ -1,0 +1,65 @@
+{
+  "_id": "HooRuffSub000011",
+  "_key": "!items!HooRuffSub000011",
+  "name": "Duel",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "system": {
+    "identifier": "duel",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "activities": {
+      "HooSubAct0000011": {
+        "_id": "HooSubAct0000011",
+        "type": "utility",
+        "name": "Duel",
+        "identifier": "duel",
+        "activation": {
+          "type": "bonus",
+          "value": 1
+        },
+        "consumption": {
+          "targets": []
+        },
+        "range": {
+          "units": "ft",
+          "value": 60
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.5.0",
+        "sourceType": "subclass:ruffian-creed-brawler"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "ruffian-duel",
+            "rules": "all"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -89,8 +89,7 @@ async function weakness({document:item,workflow,ditem,targetToken}) {
     if (!save) return;
     if (!await U().documentUtils.update(item,{['flags.'+MODULE_ID+'.weaknessTurn']:stamp})) return;
     // Remove only the damage dealt to this target, not damage against other targets.
-    for (const entry of ditem.calculatedDamages??[]) if (!['healing','temphp','maximum'].includes(entry.type)) entry.value=0;
-    U().workflowUtils.modifyDamageAppliedFlat(ditem,0);
+    U().workflowUtils.negateDamageItemDamage(ditem);
     if (save.total>=dc) return;
     await U().effectUtils.createEffects(targetToken.actor,[{name:'Find Weakness',img:item.img,origin:item.uuid,transfer:false,
         duration:{rounds:2,seconds:12},system:{changes:[{key:'system.attributes.ac.bonus',type:'add',value:String(-state.available)}]}}],{specialDuration:['turnEndSource']});

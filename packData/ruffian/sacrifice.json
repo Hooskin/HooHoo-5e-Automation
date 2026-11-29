@@ -1,0 +1,75 @@
+{
+  "_id": "HooRuffSub000006",
+  "_key": "!items!HooRuffSub000006",
+  "name": "Sacrifice",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "system": {
+    "identifier": "sacrifice",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "activities": {
+      "HooSubAct0000006": {
+        "_id": "HooSubAct0000006",
+        "type": "utility",
+        "name": "Sacrifice",
+        "identifier": "sacrifice",
+        "activation": {
+          "type": "reaction",
+          "value": 1
+        },
+        "consumption": {
+          "targets": []
+        },
+        "range": {
+          "units": "ft",
+          "value": 5
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.5.0",
+        "sourceType": "subclass:ruffian-creed-bodyguard"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "ruffian-sacrifice",
+            "rules": "all"
+          }
+        ]
+      }
+    }
+  }
+}

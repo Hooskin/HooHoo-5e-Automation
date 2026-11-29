@@ -1,0 +1,63 @@
+{
+  "_id": "HooRuffSub000022",
+  "_key": "!items!HooRuffSub000022",
+  "name": "Sympathetic Counter",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "system": {
+    "identifier": "sympathetic-counter",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "activities": {
+      "HooSubAct0000022": {
+        "_id": "HooSubAct0000022",
+        "type": "utility",
+        "name": "Sympathetic Counter",
+        "identifier": "sympathetic-counter",
+        "activation": {
+          "type": "reaction",
+          "value": 1
+        },
+        "consumption": {
+          "targets": []
+        },
+        "range": {
+          "units": "self"
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.5.0",
+        "sourceType": "subclass:ruffian-creed-sentry"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "ruffian-sympathetic-counter",
+            "rules": "all"
+          }
+        ]
+      }
+    }
+  }
+}

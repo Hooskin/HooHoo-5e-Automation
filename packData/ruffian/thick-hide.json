@@ -1,0 +1,70 @@
+{
+  "_id": "HooRuffSub000008",
+  "_key": "!items!HooRuffSub000008",
+  "name": "Thick Hide",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "system": {
+    "identifier": "thick-hide",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "activities": {
+      "HooSubAct0000008": {
+        "_id": "HooSubAct0000008",
+        "type": "utility",
+        "name": "Thick Hide",
+        "identifier": "thick-hide",
+        "activation": {
+          "type": "special",
+          "value": 1
+        },
+        "consumption": {
+          "targets": []
+        },
+        "range": {
+          "units": "self"
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.5.0",
+        "sourceType": "subclass:ruffian-creed-brawler"
+      },
+      "macros": {
+        "item": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "ruffian-thick-hide",
+            "rules": "all"
+          }
+        ],
+        "roll": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "ruffian-thick-hide",
+            "rules": "all"
+          }
+        ]
+      }
+    }
+  }
+}

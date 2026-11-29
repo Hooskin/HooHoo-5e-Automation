@@ -1,0 +1,57 @@
+{
+  "_id": "HooRuffSub000018",
+  "_key": "!items!HooRuffSub000018",
+  "name": "Slippery Mind",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "system": {
+    "identifier": "slippery-mind",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    }
+  },
+  "effects": [
+    {
+      "_id": "HooRuffMindAE001",
+      "_key": "!items.effects!HooRuffSub000018.HooRuffMindAE001",
+      "name": "Slippery Mind",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "system.abilities.wis.proficient",
+            "type": "upgrade",
+            "value": "1",
+            "priority": 40
+          },
+          {
+            "key": "system.abilities.cha.proficient",
+            "type": "upgrade",
+            "value": "1",
+            "priority": 40
+          }
+        ]
+      }
+    }
+  ],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.5.0",
+        "sourceType": "subclass:ruffian-creed-opportunist"
+      },
+      "macros": {}
+    }
+  }
+}

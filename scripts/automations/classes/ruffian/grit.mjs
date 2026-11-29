@@ -22,14 +22,14 @@ function getGrit(scope) {
     return {item, actor, level, maximum, spent};
 }
 
-async function reduce(scope) {
+export async function reduce(scope, {protect = false} = {}) {
     const data = getGrit(scope);
     const ditem = scope.ditem;
     if (!data || !ditem || !(ditem.totalDamage > 0)) return;
     const {item, actor, level, maximum} = data;
     // Only automate combat damage: outside combat no unambiguous turn reset.
     if (!game.combat?.started || !game.combat.combatants.some(c => c.actor?.uuid === actor.uuid)) return;
-    if (ditem.actorUuid !== actor.uuid || pending.has(item.uuid)) return;
+    if ((!protect && ditem.actorUuid !== actor.uuid) || pending.has(item.uuid)) return;
     const used = Number(item.getFlag(MODULE_ID, 'gritReductions') ?? 0);
     if (!Number.isInteger(used) || used < 0 || used >= reductionsPerTurn(level)) return;
     pending.add(item.uuid);
@@ -37,8 +37,8 @@ async function reduce(scope) {
         const {dialogUtils, queryUtils, workflowUtils, documentUtils} = utils();
         const userId = queryUtils.firstOwner(actor, true);
         if (!userId) return;
-        if (!await dialogUtils.confirm('Grit Damage Reduction',
-            'Incoming damage: ' + ditem.totalDamage + '. Reduce by 1d8 + ' + level + '?',
+        if (!await dialogUtils.confirm(protect ? 'Protection' : 'Grit Damage Reduction',
+            (protect ? 'Incoming damage to nearby creature: ' : 'Incoming damage: ') + ditem.totalDamage + '. Reduce by 1d8 + ' + level + '?',
             {userId})) return;
         const roll = await new Roll('1d8 + @level', {level}).evaluate();
         const spent = Number(item.system.uses.spent);

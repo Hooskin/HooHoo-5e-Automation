@@ -1,0 +1,65 @@
+{
+  "_id": "HooRuffSub000024",
+  "_key": "!items!HooRuffSub000024",
+  "name": "Inspiring Entrance",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "system": {
+    "identifier": "inspiring-entrance",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "activities": {
+      "HooSubAct0000024": {
+        "_id": "HooSubAct0000024",
+        "type": "utility",
+        "name": "Inspiring Entrance",
+        "identifier": "inspiring-entrance",
+        "activation": {
+          "type": "special",
+          "value": 1
+        },
+        "consumption": {
+          "targets": []
+        },
+        "range": {
+          "units": "ft",
+          "value": 60
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": ""
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.5.0",
+        "sourceType": "subclass:ruffian-creed-sentry"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "ruffian-inspiring-entrance",
+            "rules": "all"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "_id": "HooRuffSub000005",
+  "_key": "!items!HooRuffSub000005",
+  "name": "Drawing Attention",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "system": {
+    "identifier": "drawing-attention",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "activities": {
+      "HooSubAct0000005": {
+        "_id": "HooSubAct0000005",
+        "type": "utility",
+        "name": "Drawing Attention",
+        "identifier": "drawing-attention",
+        "activation": {
+          "type": "special",
+          "value": 1
+        },
+        "consumption": {
+          "targets": []
+        },
+        "range": {
+          "units": "ft",
+          "value": 30
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.5.0",
+        "sourceType": "subclass:ruffian-creed-bodyguard"
+      },
+      "macros": {
+        "combat": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "ruffian-drawing-attention",
+            "rules": "all"
+          }
+        ],
+        "roll": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "ruffian-drawing-attention",
+            "rules": "all"
+          }
+        ]
+      }
+    }
+  }
+}

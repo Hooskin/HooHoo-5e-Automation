@@ -15,7 +15,9 @@ export async function spendGrit(actor, amount) {
     try {
         const state = gritState(actor);
         if (!state || state.available < amount) return false;
-        return !!await cat.utils.documentUtils.update(state.item, {'system.uses.spent': state.spent + amount});
+        const updated = await cat.utils.documentUtils.update(state.item, {'system.uses.spent': state.spent + amount});
+        if(updated) Hooks.callAll('hoohoo5eGritSpent', actor, amount);
+        return !!updated;
     } finally { locks.delete(actor.uuid); }
 }
 export function restGrit(level, max) { return level >= 5 ? Math.ceil(max/3) : 0; }

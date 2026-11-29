@@ -1,0 +1,80 @@
+{
+  "_id": "HooRuffSub000003",
+  "_key": "!items!HooRuffSub000003",
+  "name": "Get Behind Me",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "system": {
+    "identifier": "get-behind-me",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "uses": {
+      "max": "max(1, ceil(@abilities.cha.mod / 2))",
+      "spent": 0,
+      "recovery": [
+        {
+          "period": "sr",
+          "type": "recover",
+          "formula": "1"
+        },
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "activities": {
+      "HooSubAct0000003": {
+        "_id": "HooSubAct0000003",
+        "type": "utility",
+        "name": "Get Behind Me",
+        "identifier": "get-behind-me",
+        "activation": {
+          "type": "special",
+          "value": 1
+        },
+        "consumption": {
+          "targets": []
+        },
+        "range": {
+          "units": "ft",
+          "value": 5
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.5.0",
+        "sourceType": "subclass:ruffian-creed-bodyguard"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "ruffian-get-behind-me",
+            "rules": "all"
+          }
+        ]
+      }
+    }
+  }
+}

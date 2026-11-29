@@ -40,5 +40,8 @@ Daunting Presence: use Bonus Action normally, or accept an automatic proximity s
 ## 0.4.0 — Main class through level 20 (experimental)
 Apply through CAT Actor Medkit. Existing Grit and Barrage receive an update; higher-level features appear when their matching class feats are present. Back up the actor. Combat Readiness is part of Grit rest handling; remove any legacy duplicate enchantment if needed. Barrage uses the imported Ruffian barrage-attacks scale for native consumption. Advanced effects and high-level workflows are untested in Foundry. See docs/ruffian-advanced.md for manual boundaries and test cases.
 
+## 0.5.0 — Four Ruffian creeds (experimental)
+Adds 25 subclass records and CAT macros for Bodyguard, Brawler, Opportunist and Sentry. Expertise remains native. Apply matching features using CAT Actor Medkit. See docs/ruffian-subclasses.md for exact manual boundaries and verification requirements. The imported class/subclass identifiers must match CAT's source keys.
+ 
 ## Release
 Increment module.json version and matching versioned download URL. Push to main; workflow validates and publishes new release assets. Existing releases are not overwritten. Use Node 24, actions/checkout@v5 and actions/setup-node@v5. Verify the Actions run before distributing the manifest.

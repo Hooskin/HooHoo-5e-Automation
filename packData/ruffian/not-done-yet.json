@@ -1,0 +1,63 @@
+{
+  "_id": "HooRuffSub000021",
+  "_key": "!items!HooRuffSub000021",
+  "name": "Not Done Yet",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "system": {
+    "identifier": "not-done-yet",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "activities": {
+      "HooSubAct0000021": {
+        "_id": "HooSubAct0000021",
+        "type": "utility",
+        "name": "Not Done Yet",
+        "identifier": "not-done-yet",
+        "activation": {
+          "type": "special",
+          "value": 1
+        },
+        "consumption": {
+          "targets": []
+        },
+        "range": {
+          "units": "self"
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          }
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.5.0",
+        "sourceType": "subclass:ruffian-creed-sentry"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "ruffian-not-done-yet",
+            "rules": "all"
+          }
+        ]
+      }
+    }
+  }
+}

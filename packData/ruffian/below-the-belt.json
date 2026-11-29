@@ -1,0 +1,40 @@
+{
+  "_id": "HooRuffSub000014",
+  "_key": "!items!HooRuffSub000014",
+  "name": "Below the Belt",
+  "type": "feat",
+  "img": "systems/dnd5e/icons/svg/items/feature.svg",
+  "system": {
+    "identifier": "below-the-belt",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "source": {
+      "rules": "2024"
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.5.0",
+        "sourceType": "subclass:ruffian-creed-opportunist"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "ruffian-below-the-belt",
+            "rules": "all"
+          }
+        ]
+      }
+    }
+  }
+}

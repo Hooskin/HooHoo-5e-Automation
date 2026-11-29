@@ -24,5 +24,5 @@ test('all advanced CAT macros and compendium keys are unique and valid',()=>{
         }
     }
     assert.equal(new Set(keys).size,keys.length);
-    assert.equal(keys.length,15);
+    assert.equal(keys.length,40);
 });
