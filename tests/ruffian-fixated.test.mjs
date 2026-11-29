@@ -17,6 +17,8 @@ test('Native CAT pack uses original identifiers and Ruffian provenance',()=>{
         assert.equal(item.system.identifier,identifier);
         assert.equal(item.flags.cat.automation.sourceType,'class:ruffian');
         assert.equal(item._id.length,16);
+        assert.equal(item._key,'!items!'+item._id);
+        for(const effect of item.effects ?? []) assert.equal(effect._key,'!items.effects!'+item._id+'.'+effect._id);
         for(const a of Object.values(item.system.activities??{})) assert.equal(a._id.length,16);
     }
 });
