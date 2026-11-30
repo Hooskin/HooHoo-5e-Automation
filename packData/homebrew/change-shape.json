@@ -3,7 +3,7 @@
   "_key": "!items!HooDragonDoc0001",
   "name": "Change Shape",
   "type": "feat",
-  "img": "icons/svg/dragon.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "identifier": "change-shape",
     "source": {
@@ -127,7 +127,7 @@
     "cat": {
       "automation": {
         "source": "hoohoo-5e-automation",
-        "version": "0.8.1",
+        "version": "0.8.3",
         "sourceType": "class:dragon"
       },
       "macros": {

@@ -35,7 +35,7 @@ export function formEffect(a,form){
     // Keep the Tabaxi item itself (its advancement and proficiencies); prevent its climb transfer from overriding the form.
     // The ring subject is independent of token.texture.src. Preserve all other ring settings.
     for(const [key,value] of Object.entries(artworkOverrides(cfg[form])))changes.push(change(key,'override',value,90));
-    return {_id:ID,name:FORMS[form],type:'base',img:item?.img??'icons/svg/dragon.svg',origin:item?.uuid,transfer:false,disabled:false,
+    return {_id:ID,name:FORMS[form],type:'base',img:!item?.img||item.img==='icons/svg/dragon.svg'?'icons/svg/book.svg':item.img,origin:item?.uuid,transfer:false,disabled:false,
         duration:{value:null,units:'seconds',expiry:null},system:{magical:false,changes},
         flags:{[MODULE_ID]:{[EFFECT]:true,form,revision:1}}};
 }
@@ -144,6 +144,13 @@ export function registerDragonHooks(){
         if(updates.length)a.updateEmbeddedDocuments('Item',updates).catch(report);
     });
     Hooks.once('ready',()=>{
-        if(game.user.isGM&&game.users.activeGM?.id===game.user.id)for(const a of game.actors)if(state(a)?.form)recheck(a).catch(report);
+        if(game.user.isGM&&game.users.activeGM?.id===game.user.id)for(const a of game.actors){
+            if(!isDragonActor(a))continue;
+            const item=feat(a);
+            // Repair only the missing icon introduced by HooHoo's own CAT record.
+            const repair=item?.img==='icons/svg/dragon.svg'&&item.flags.cat?.automation?.source===MODULE_ID
+                ?item.update({img:'icons/svg/book.svg'}):Promise.resolve();
+            repair.then(()=>{if(state(a)?.form)return recheck(a);}).catch(report);
+        }
     });
 }

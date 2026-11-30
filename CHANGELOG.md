@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.3
+- Replace nonexistent dragon.svg icon; repair existing HooHoo Change Shape item artwork on GM ready, preserving custom icons.
+
 ## 0.8.2
 - Synchronize Dragon Change Shape token textures with Dynamic Token Ring subject textures.
 - Allow optional separate ring subject/scale and partial per-form artwork configuration without resetting other forms.
