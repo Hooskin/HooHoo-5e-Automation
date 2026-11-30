@@ -1,4 +1,4 @@
-import {calligrapheMacros,isCalligraphe,initialize,chooseSigils,chooseTechniques,absorbSlot} from '../homebrew/calligraphe/core.mjs';
+import {calligrapheMacros,isCalligraphe,initialize,chooseSigils,chooseTechniques,absorbSlot,migrateLegacy,legacyClass} from '../homebrew/calligraphe/core.mjs';
 import {dragonMacros,isChangeShape,changeForm,configureDragon} from '../homebrew/dragon/shape.mjs';
 import {itemMacros} from '../automations/items/index.mjs';
 import {subclassMacros,specs,eligible,registerSentryHook} from '../automations/classes/ruffian/subclasses/index.mjs';
@@ -21,6 +21,7 @@ function preserveGrit(item,changes) {
     if (!item.actor || changes.flags?.cat?.automation?.source !== MODULE_ID || !changes.system?.identifier) return;
     const id = changes.system.identifier;
     if(id.startsWith('calligraphe-')){
+        if(legacyClass(item.actor)){ui.notifications.warn('Utilisez Rattacher / actualiser les automatisations dans Calligraphie pour conserver les IDs d’origine.');return false;}
         if(!isCalligraphe(item.actor)){ui.notifications.warn('Calligraphe requis.');return false;}
         if(item.flags.cat?.automation?.source===MODULE_ID&&changes.system.uses)changes.system.uses.spent=item.system.uses.spent;
         return;
@@ -77,6 +78,6 @@ export async function registerCAT() {
     }
     Hooks.on('preUpdateItem',preserveGrit);
     registerSentryHook();
-    game.modules.get(MODULE_ID).api = {applyRuffian,removeRuffian,changeDragonForm:changeForm,configureDragon,initializeCalligraphe:initialize,chooseSigils,chooseTechniques,absorbSlot};
+    game.modules.get(MODULE_ID).api = {applyRuffian,removeRuffian,changeDragonForm:changeForm,configureDragon,initializeCalligraphe:initialize,chooseSigils,chooseTechniques,absorbSlot,migrateLegacyCalligraphe:migrateLegacy};
     await api.registerAutomationModule(MODULE_ID);
 }

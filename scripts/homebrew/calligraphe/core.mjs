@@ -1,15 +1,18 @@
 import {MODULE_ID} from '../../core/constants.mjs';
 import {SIGILS,TECHNIQUES,inkMax,sigilMax,techniqueMax,restoreMax,validateKnowledge,conjunction,CONJUNCTIONS,newTrace,traceLive} from './rules.mjs';
+import {CLASS_IDS,LEGACY_CLASS,LEGACY_MODULE,LEGACY_RECORDS,legacyItem,canonicalItem,existingTechniqueIds,mappedActivities} from './legacy.mjs';
 export const PACK=MODULE_ID+'.homebrew';
 const STATE='calligraphy',AWAKE='calligraphyAwake',pending=new Set();
-export const calligrapheClass=a=>a?.items?.find(i=>i.type==='class'&&i.system.identifier==='calligraphe');
+export const calligrapheClass=a=>a?.items?.find(i=>i.type==='class'&&CLASS_IDS.includes(i.system.identifier));
 export const level=a=>Number(calligrapheClass(a)?.system.levels??0);
 export const isCalligraphe=a=>a?.type==='character'&&level(a)>0;
 export const state=a=>a.getFlag(MODULE_ID,STATE)??{};
-export const ink=a=>a.items.find(i=>i.system.identifier==='calligraphe-encre');
+export const legacyClass=a=>calligrapheClass(a)?.system.identifier===LEGACY_CLASS;
+export const ink=a=>a.items.find(i=>canonicalItem(i)==='calligraphe-encre');
+export const techniquesKnown=a=>legacyClass(a)?existingTechniqueIds(a.items,TECHNIQUES):state(a).techniques??[];
 export const available=a=>Math.max(0,Number(ink(a)?.system.uses?.max??0)-Number(ink(a)?.system.uses?.spent??0));
-export const known=a=>a.items.filter(i=>i.type==='spell'&&i.system.sourceItem==='class:calligraphe'&&SIGILS.some(s=>i.system.identifier==='calligraphe-'+s.id));
-export const sigil=i=>i?.type==='spell'&&i.system.sourceItem==='class:calligraphe'?SIGILS.find(s=>i.system.identifier==='calligraphe-'+s.id):null;
+export const sigil=i=>i?.type==='spell'?SIGILS.find(s=>canonicalItem(i)==='calligraphe-'+s.id):null;
+export const known=a=>a.items.filter(i=>!!sigil(i));
 const own=a=>{if(!isCalligraphe(a)||!a.isOwner)throw Error('Calligraphe propriétaire requis.');};
 const U=()=>globalThis.cat.utils;
 const path='flags.'+MODULE_ID+'.'+STATE;
@@ -20,15 +23,73 @@ async function fromPack(id){
     if(!doc)throw Error('Compendium introuvable : '+id);
     const data=doc.toObject();delete data._id;delete data._stats;delete data.folder;return data;
 }
-async function ensure(a,id){if(a.items.some(i=>i.system.identifier===id))return;await a.createEmbeddedDocuments('Item',[await fromPack(id)]);}
+async function ensure(a,id){if(a.items.some(i=>canonicalItem(i)===id))return;await a.createEmbeddedDocuments('Item',[await fromPack(id)]);}
 export async function initialize(a){
     own(a);if(!game.user.isGM)throw Error('MJ requis.');
+    if(legacyClass(a))return migrateLegacy(a);
     return exclusive(a,async()=>{
         for(const [id,min] of [['trait-encre',1],['encrage',1],['encre',2],['restauration',5],['derniere-rature',11],['paragraphe-immuable',11],['silence-entre-les-lignes',11]])if(level(a)>=min)await ensure(a,'calligraphe-'+id);
     });
 }
+
+/** Explicit GM migration, preserving actor, class, advancement, embedded item and activity IDs. */
+export async function migrateLegacy(a){
+    own(a);
+    if(!game.user.isGM||!legacyClass(a))throw Error('MJ et ancienne classe Calligraphe requis.');
+    const legacy=game.modules.get(LEGACY_MODULE);
+    if(!legacy?.active||legacy.esmodules?.size||legacy.esmodules?.length)throw Error('Installez et activez le module de données Calligraphe sans ancien script (1.0.1).');
+    if(legacy.version!=='1.0.1')throw Error('Version du module de données attendue : 1.0.1.');
+    if(game.combat?.started&&game.combat.combatants.some(c=>c.actor?.uuid===a.uuid))throw Error('Terminez le combat avant la migration.');
+    if(a.effects.some(e=>['encrage','oppression','sigilEffect'].includes(e.flags?.hoohoo?.kind)))throw Error('Des effets de l’ancien module sont encore actifs sur ce personnage. Laissez-les expirer avant la migration.');
+    return exclusive(a,async()=>{
+        const items=a.items.filter(legacyItem),seen=new Set();
+        for(const i of a.items){const id=canonicalItem(i);if(!id)continue;if(seen.has(id))throw Error('Doublon : '+i.name+'. Résolvez-le avant la migration.');seen.add(id);}
+        const updates=[];
+        for(const i of items){
+            const id=canonicalItem(i),template=await fromPack(id),sys=template.system,old=i.toObject().system;
+            const update={_id:i.id};
+            if(i.type==='spell'){
+                update['system.sourceItem']='class:'+LEGACY_CLASS;
+                update['system.prepared']=CONFIG.DND5E.spellPreparationStates.always.value;
+                update['system.method']='spell';
+                update['system.properties']=sys.properties;
+                update['system.materials']=sys.materials;
+                // Keep native activity IDs. Class-specific cantrip scaling is supplied by its existing class level.
+                const activities=mappedActivities(old.activities,sys.activities,LEGACY_RECORDS[i.system.identifier]);
+                if(id==='calligraphe-trait-encre'){
+                    const act=Object.values(activities)[0];
+                    act.damage.parts[0].custom={enabled:true,formula:(1+Math.floor((level(a)+1)/6))+'d8'};
+                }
+                update['system.activities']=activities;
+            }else{
+                update['system.uses.max']=id==='calligraphe-encre'?'@classes.'+LEGACY_CLASS+'.levels':sys.uses.max;
+                update['system.uses.recovery']=sys.uses.recovery;
+                // Existing spent values are deliberately not overwritten.
+                if(Object.keys(sys.activities??{}).length)update['system.activities']=mappedActivities(old.activities,sys.activities,LEGACY_RECORDS[i.system.identifier]);
+            }
+            if(template.flags?.cat){
+                if(i.flags.cat?.automation?.source&&i.flags.cat.automation.source!==MODULE_ID)throw Error('Automatisation CAT externe : '+i.name);
+                update['flags.cat.automation']=template.flags.cat.automation;
+                update['flags.cat.macros.roll']=template.flags.cat.macros.roll;
+            }
+            update['flags.'+MODULE_ID+'.calligraphe']=template.flags[MODULE_ID].calligraphe;
+            updates.push(update);
+        }
+        // Never create a duplicate class or grant missing spells outside the native advancement.
+        if(updates.length)await a.updateEmbeddedDocuments('Item',updates);
+        for(const i of items){
+            // Disable only old module's effect templates; do not delete user or other module effects.
+            const effects=i.effects.filter(e=>e.flags?.hoohoo?.activeOnUse||e.flags?.hoohoo?.manualSaveValidation||e.flags?.hoohoo?.status);
+            if(effects.length)await i.updateEmbeddedDocuments('ActiveEffect',effects.map(e=>({_id:e.id,disabled:true})));
+        }
+        await a.update({[path+'.legacyMigrated']:true,[path+'.techniques']:techniquesKnown(a)});
+        return updates.length;
+    });
+}
+
 export async function chooseSigils(a,ids){
     own(a);if(!game.user.isGM)throw Error('Le MJ valide les choix de progression.');
+    if(legacyClass(a))throw Error('Utilisez les choix d’avancement natifs de l’ancienne classe.');
     validateKnowledge(ids,level(a));
     return exclusive(a,async()=>{
         const existing=known(a),existingIds=existing.map(i=>sigil(i).id);
@@ -43,6 +104,7 @@ export async function chooseSigils(a,ids){
 }
 export async function chooseTechniques(a,ids){
     own(a);if(!game.user.isGM)throw Error('MJ requis.');
+    if(legacyClass(a))throw Error('Utilisez les choix d’avancement natifs de l’ancienne classe.');
     if(ids.length!==techniqueMax(level(a))||new Set(ids).size!==ids.length||ids.some(id=>!TECHNIQUES.some(t=>t.id===id)))throw Error('Choix de Techniques invalide.');
     const previous=state(a).techniques??[];if(previous.filter(id=>!ids.includes(id)).length>1)throw Error('Un seul remplacement par niveau.');
     await a.update({[path+'.techniques']:ids});
@@ -74,10 +136,13 @@ async function awaken({document:i,workflow:w}){
 async function restore({document:i,workflow:w}){
     if(i?.actor&&!w?.aborted&&w?.item?.uuid===i.uuid&&level(i.actor)>=5)await changeInk(i.actor,restoreMax(level(i.actor)));
 }
-function isSpell(i){return i?.type==='spell'&&i.system.sourceItem==='class:calligraphe'&&isCalligraphe(i.actor);}
+function isSpell(i){return i?.type==='spell'&&!!canonicalItem(i)&&isCalligraphe(i.actor)&&i.system.sourceItem==='class:'+calligrapheClass(i.actor).system.identifier;}
 function preCast({document:i,workflow:w}){
-    if(!isSpell(i)||w.item?.uuid!==i.uuid||!awakened(i.actor))return;
-    if(w.activity?.type==='save'){
+    if(!isSpell(i)||w.item?.uuid!==i.uuid)return;
+    if(legacyClass(i.actor)&&canonicalItem(i)==='calligraphe-trait-encre'&&w.activity?.type==='attack'){
+        const data=w.activity.toObject();data.damage.parts[0].custom={enabled:true,formula:(1+Math.floor((level(i.actor)+1)/6))+'d8'};U().workflowUtils.setActivity(w,data);
+    }
+    if(awakened(i.actor)&&w.activity?.type==='save'){
         const data=w.activity.toObject();
         data.save.dc={calculation:'',formula:'9 + @prof + @abilities.cha.mod'};
         U().workflowUtils.setActivity(w,data);

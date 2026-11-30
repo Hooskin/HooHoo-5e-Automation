@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.1 — Legacy Calligraphe compatibility
+- Recognize original hoohoo-calligraphe class, spell/feature identifiers and native technique choices.
+- GM opt-in reattachment in place, preserving existing actor, class, item and activity IDs, uses spent and advancement UUIDs. Requires data-only legacy module 1.0.1; do not import a second class.
+
 ## 0.9.0 — Calligraphe foundations (experimental)
 - Homebrew Calligraphe class, nine Sigils, Trait d’encre, three Grandes Œuvres and native ink/awakening/recovery features.
 - Neutral Tidy Calligraphie tab, GM knowledge selection, one-way slot absorption, CAT awakening and combat Trace/Conjunction prototype.
