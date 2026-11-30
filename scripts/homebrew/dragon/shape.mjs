@@ -3,7 +3,7 @@ import {FORMS,hiddenIds,shapeStats,overflowDamage,restoreHP} from './rules.mjs';
 const KEY='dragonShape',CONFIG_KEY='dragonShapeConfig',EFFECT='dragonForm',ID='HooDragonShape01';
 const lock=new Set(), recovery=new Set();
 const getClass=a=>a?.items?.find(i=>i.type==='class'&&i.system.identifier==='dragon'&&i.system.source?.book==='MCII');
-export const isDragonActor=a=>a?.type==='character'&&!!getClass(a);
+export const isDragonActor=a=>a?.type==='character'&&!!getClass(a)&&a.items.some(i=>i.type==='subclass'&&i.system.classIdentifier==='dragon'&&i.system.identifier==='gold-dragon'&&i.system.source?.book==='MCII');
 export const isChangeShape=i=>i?.type==='feat'&&i.system.identifier==='change-shape'&&isDragonActor(i.actor)&&i.system.source?.book==='MCII';
 const state=a=>a.getFlag(MODULE_ID,KEY);
 const config=a=>a.getFlag(MODULE_ID,CONFIG_KEY)??{};
@@ -28,7 +28,7 @@ export function formEffect(a,form){
         changes.push(change('system.traits.dr.value','subtract','fire'));
         changes.push(change('system.traits.di.value','subtract','fire'));
     }else{
-        changes.push(change('system.attributes.ac.override','override',s.naturalAC,90));
+        changes.push(change('system.attributes.ac.override','override',14+Number(a.system.attributes.prof),90));
         if(s.fire==='immune'){changes.push(change('system.traits.dr.value','subtract','fire'));changes.push(change('system.traits.di.value','add','fire'));}
         else changes.push(change('system.traits.dr.value','add','fire'));
     }
@@ -93,7 +93,24 @@ async function recheck(a){
     if(!isDragonActor(a)||!feat(a)||!state(a)?.form||lock.has(a.uuid))return;
     lock.add(a.uuid);try{await upsertEffect(a,state(a).form);}finally{lock.delete(a.uuid);}
 }
+// Tidy Quadrone constructs its own item partitions and does not consistently consult Item.isHidden.
+export function filterDragonSheet(a,context){
+    if(!isDragonActor(a)||!state(a)?.form)return;
+    const effect=a.effects.find(e=>managed(e)&&e.active);
+    if(!effect)return;
+    const hidden=new Set(effect.system.changes.filter(c=>c.key==='items.hidden').map(c=>c.value));
+    const visible=i=>!hidden.has(i?.item?.id??i?.id);
+    for(const key of ['features','inventory','actions','sheetTabSections']){
+        if(!Array.isArray(context[key]))continue;
+        for(const section of context[key]){
+            if(Array.isArray(section.items))section.items=section.items.filter(visible);
+            if(Array.isArray(section.activities))section.activities=section.activities.filter(visible);
+        }
+    }
+    for(const id of hidden)if(context.itemContext?.[id])context.itemContext[id].includeInCharacterSheetTab=false;
+}
 export function registerDragonHooks(){
+    Hooks.on('tidy5e-sheet.prepareSheetContext',(a,app,context)=>filterDragonSheet(a,context));
     // Native D&D5e damage path reports the uncapped damage amount. Persist excess in the same HP update.
     Hooks.on('dnd5e.preApplyDamage',(a,amount,updates)=>{
         if(!isDragonActor(a)||state(a)?.form!=='commoner'||!a.isOwner||amount<=0)return;
@@ -116,11 +133,11 @@ export function registerDragonHooks(){
         if(['system.levels','system.identifier','system.source','flags.dnd5e.advancementOrigin'].some(k=>Object.hasOwn(changes,k)||foundry.utils.hasProperty(changes,k)))onItem(i,options,userId);
     });
     // D&D5e skips hidden items at rest; restore ordinary recoverAll SR/LR uses for our hidden features, not unrelated hidden items.
-    Hooks.on('dnd5e.restCompleted',(a,result)=>{
-        if(!a.isOwner||!isDragonActor(a)||state(a)?.form!=='commoner'||game.users.activeGM&&game.users.activeGM.id!==game.user.id)return;
+    Hooks.on('dnd5e.restCompleted',(a,result,restConfig)=>{
+        if(!a.isOwner||!isDragonActor(a)||state(a)?.form!=='commoner')return;
         const effect=a.effects.find(managed);if(!effect)return;
         const hidden=new Set(effect.system.changes.filter(c=>c.key==='items.hidden').map(c=>c.value));
-        const periods=result.longRest?['sr','lr']:['sr'];
+        const periods=restConfig?.type==='long'?['sr','lr']:['sr'];
         const updates=a.items.filter(i=>hidden.has(i.id)&&i.system.uses?.spent>0&&i.system.uses.recovery?.some(r=>periods.includes(r.period)&&r.type==='recoverAll')).map(i=>({_id:i.id,'system.uses.spent':0}));
         if(updates.length)a.updateEmbeddedDocuments('Item',updates).catch(report);
     });

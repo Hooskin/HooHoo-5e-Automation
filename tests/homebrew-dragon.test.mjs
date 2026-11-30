@@ -29,3 +29,16 @@ test('Native CAT pack has three activities and no consumption',()=>{
     for(const a of Object.values(p.system.activities)){assert.equal(a._id.length,16);assert.equal(a.consumption.spellSlot,false);}
     assert.equal(p.flags.cat.automation.sourceType,'class:dragon');
 });
+
+test('Tidy sections filter only the shape-managed items',async()=>{
+    const {filterDragonSheet}=await import('../scripts/homebrew/dragon/shape.mjs');
+    const hidden={id:'hidden'},visible={id:'visible'};
+    const a={type:'character',items:[{type:'class',system:{identifier:'dragon',source:{book:'MCII'}}},{type:'subclass',system:{classIdentifier:'dragon',identifier:'gold-dragon',source:{book:'MCII'}}}],
+        getFlag:()=>({form:'commoner'}),effects:[{active:true,getFlag:()=>true,system:{changes:[{key:'items.hidden',value:'hidden'}]}}]};
+    const context={features:[{items:[hidden,visible]}],sheetTabSections:[{items:[hidden,visible]}],inventory:[{items:[visible]}],itemContext:{hidden:{includeInCharacterSheetTab:true}}};
+    filterDragonSheet(a,context);
+    assert.deepEqual(context.features[0].items,[visible]);
+    assert.deepEqual(context.sheetTabSections[0].items,[visible]);
+    assert.deepEqual(context.inventory[0].items,[visible]);
+    assert.equal(context.itemContext.hidden.includeInCharacterSheetTab,false);
+});

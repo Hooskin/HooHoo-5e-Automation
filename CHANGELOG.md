@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.1
+- Filter Tidy Quadrone item sections using the form effect; preserve unrelated inventory.
+- Restrict prototype to the Gold Dragon subclass, use numeric natural AC and native rest configuration.
+
 ## 0.8.0 — Experimental homebrew
 - Add Kovenwald Dragon Change Shape, three native activities and form-specific filtering under scripts/homebrew/dragon.
 - Separate Commoner HP pool, original mental stats/proficiencies/spells, Enhanced/Dragon shared resources, native size and token art effect changes.
