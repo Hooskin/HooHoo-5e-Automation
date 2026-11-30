@@ -1,0 +1,119 @@
+{
+  "_id": "HooCallDoc000005",
+  "_key": "!items!HooCallDoc000005",
+  "name": "Refuge",
+  "type": "spell",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "identifier": "calligraphe-refuge",
+    "source": {
+      "rules": "2024",
+      "book": "Calligraphe",
+      "revision": 1
+    },
+    "description": {
+      "value": "<p>Réaction avant application des dégâts à une créature visible (vous compris) : réduction de 1d10 + CHA (minimum 1), +1d10 par niveau supérieur. Emplacement 5+ : même réduction à une seconde créature visible à 10 ft de la première subissant simultanément les dégâts de même source.</p>",
+      "chat": ""
+    },
+    "level": 1,
+    "school": "abj",
+    "method": "spell",
+    "prepared": 2,
+    "sourceItem": "class:calligraphe",
+    "ability": "cha",
+    "properties": [
+      "vocal",
+      "somatic",
+      "material"
+    ],
+    "materials": {
+      "value": "Pinceau calligraphique et encre",
+      "cost": 0,
+      "consumed": false
+    },
+    "activation": {
+      "type": "reaction",
+      "value": 1,
+      "override": false,
+      "condition": "Une créature visible à portée subit des dégâts"
+    },
+    "range": {
+      "units": "ft",
+      "value": "60",
+      "override": false
+    },
+    "target": {
+      "affects": {
+        "type": "creature",
+        "count": "1"
+      },
+      "prompt": true,
+      "override": false
+    },
+    "duration": {
+      "units": "inst",
+      "value": ""
+    },
+    "activities": {
+      "HooCallAct000001": {
+        "_id": "HooCallAct000001",
+        "type": "utility",
+        "name": "Refuge",
+        "activation": {
+          "type": "reaction",
+          "value": 1,
+          "override": false,
+          "condition": "Une créature visible à portée subit des dégâts"
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": true,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "60",
+          "override": false
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          },
+          "prompt": true,
+          "override": false
+        },
+        "roll": {
+          "formula": "1d10 + @abilities.cha.mod",
+          "name": "Réduction",
+          "prompt": false,
+          "visible": true
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "hoohoo-5e-automation": {
+      "calligraphe": "sigil"
+    },
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.9.0",
+        "sourceType": "class:calligraphe"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "calligraphe-cast",
+            "rules": "2024"
+          }
+        ]
+      }
+    }
+  }
+}

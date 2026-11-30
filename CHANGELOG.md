@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.0 — Calligraphe foundations (experimental)
+- Homebrew Calligraphe class, nine Sigils, Trait d’encre, three Grandes Œuvres and native ink/awakening/recovery features.
+- Neutral Tidy Calligraphie tab, GM knowledge selection, one-way slot absorption, CAT awakening and combat Trace/Conjunction prototype.
+- Partial spell effects and manual techniques/traditions; see docs/calligraphe.md. Do not run alongside old automation. Runtime verification required.
+
 ## 0.8.4
 - Fix silent Dragon Change Shape failure after CAT installation: resolve form using stable activity IDs and native visibility.identifier; support already-installed 0.8.1 activities without reimport.
 - Report unrecognized activities and transformation exceptions explicitly; add regression tests based on serialized D&D5e 6.1 activity structure.

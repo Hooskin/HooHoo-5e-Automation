@@ -10,3 +10,7 @@ registerPassiveHooks();
 
 import {registerDragonHooks} from './homebrew/dragon/shape.mjs';
 registerDragonHooks();
+
+import {registerCalligrapheHooks} from './homebrew/calligraphe/core.mjs';
+import './homebrew/calligraphe/tidy.mjs';
+registerCalligrapheHooks();

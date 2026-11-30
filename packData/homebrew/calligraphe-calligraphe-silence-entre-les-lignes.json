@@ -1,0 +1,131 @@
+{
+  "_id": "HooCallDoc000013",
+  "_key": "!items!HooCallDoc000013",
+  "name": "Silence entre les lignes",
+  "type": "spell",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "identifier": "calligraphe-silence-entre-les-lignes",
+    "source": {
+      "rules": "2024",
+      "book": "Calligraphe",
+      "revision": 1
+    },
+    "description": {
+      "value": "<p>Rayon 15 ft (+5 ft par emplacement supérieur). Créatures choisies : sauvegarde SAG, Entravé et pas de Réaction en échec. Nouvelle sauvegarde fin de tour. Concentration 1 minute.</p>",
+      "chat": ""
+    },
+    "level": 6,
+    "school": "abj",
+    "method": "spell",
+    "prepared": 2,
+    "sourceItem": "class:calligraphe",
+    "ability": "cha",
+    "properties": [
+      "vocal",
+      "somatic",
+      "material",
+      "concentration"
+    ],
+    "materials": {
+      "value": "Pinceau calligraphique et encre",
+      "cost": 0,
+      "consumed": false
+    },
+    "activation": {
+      "type": "action",
+      "value": 1,
+      "override": false
+    },
+    "range": {
+      "units": "ft",
+      "value": "90",
+      "override": false
+    },
+    "target": {
+      "affects": {
+        "type": "creature"
+      },
+      "template": {
+        "type": "radius",
+        "size": "15",
+        "units": "ft"
+      },
+      "prompt": true
+    },
+    "duration": {
+      "units": "minute",
+      "value": "1"
+    },
+    "activities": {
+      "HooCallAct000001": {
+        "_id": "HooCallAct000001",
+        "type": "save",
+        "name": "Silence entre les lignes",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": true,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "90",
+          "override": false
+        },
+        "target": {
+          "affects": {
+            "type": "creature"
+          },
+          "template": {
+            "type": "radius",
+            "size": "15",
+            "units": "ft"
+          },
+          "prompt": true
+        },
+        "save": {
+          "ability": [
+            "wis"
+          ],
+          "dc": {
+            "calculation": "cha"
+          },
+          "visible": true
+        },
+        "damage": {
+          "onSave": "none",
+          "parts": []
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "hoohoo-5e-automation": {
+      "calligraphe": "great"
+    },
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.9.0",
+        "sourceType": "class:calligraphe"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "calligraphe-cast",
+            "rules": "2024"
+          }
+        ]
+      }
+    }
+  }
+}

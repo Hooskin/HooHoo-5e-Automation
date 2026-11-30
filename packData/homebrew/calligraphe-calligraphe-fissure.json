@@ -1,0 +1,150 @@
+{
+  "_id": "HooCallDoc000003",
+  "_key": "!items!HooCallDoc000003",
+  "name": "Fissure",
+  "type": "spell",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "identifier": "calligraphe-fissure",
+    "source": {
+      "rules": "2024",
+      "book": "Calligraphe",
+      "revision": 1
+    },
+    "description": {
+      "value": "<p>Rayon 10 ft, sauvegarde DEX, 2d6 nécrotique (moitié en réussite), +1d6 par niveau supérieur. Terrain difficile jusqu’au début du prochain tour du lanceur, sans dégâts supplémentaires. Emplacement 5+ : rayon 15 ft.</p>",
+      "chat": ""
+    },
+    "level": 1,
+    "school": "evo",
+    "method": "spell",
+    "prepared": 2,
+    "sourceItem": "class:calligraphe",
+    "ability": "cha",
+    "properties": [
+      "vocal",
+      "somatic",
+      "material"
+    ],
+    "materials": {
+      "value": "Pinceau calligraphique et encre",
+      "cost": 0,
+      "consumed": false
+    },
+    "activation": {
+      "type": "action",
+      "value": 1,
+      "override": false
+    },
+    "range": {
+      "units": "ft",
+      "value": "60",
+      "override": false
+    },
+    "target": {
+      "affects": {
+        "type": "creature"
+      },
+      "template": {
+        "type": "radius",
+        "size": "10",
+        "units": "ft",
+        "contiguous": false
+      },
+      "prompt": true
+    },
+    "duration": {
+      "units": "inst",
+      "value": ""
+    },
+    "activities": {
+      "HooCallAct000001": {
+        "_id": "HooCallAct000001",
+        "type": "save",
+        "name": "Fissure",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": true,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "60",
+          "override": false
+        },
+        "target": {
+          "affects": {
+            "type": "creature"
+          },
+          "template": {
+            "type": "radius",
+            "size": "10",
+            "units": "ft",
+            "contiguous": false
+          },
+          "prompt": true
+        },
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "calculation": "cha",
+            "formula": ""
+          },
+          "visible": true
+        },
+        "damage": {
+          "onSave": "half",
+          "parts": [
+            {
+              "number": 2,
+              "denomination": 6,
+              "bonus": "",
+              "types": [
+                "necrotic"
+              ],
+              "custom": {
+                "enabled": false
+              },
+              "scaling": {
+                "mode": "whole",
+                "number": 1,
+                "formula": ""
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "hoohoo-5e-automation": {
+      "calligraphe": "sigil"
+    },
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.9.0",
+        "sourceType": "class:calligraphe"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "calligraphe-cast",
+            "rules": "2024"
+          }
+        ]
+      }
+    }
+  }
+}

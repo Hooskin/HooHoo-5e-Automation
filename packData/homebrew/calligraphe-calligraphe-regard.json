@@ -1,0 +1,125 @@
+{
+  "_id": "HooCallDoc000008",
+  "_key": "!items!HooCallDoc000008",
+  "name": "Regard",
+  "type": "spell",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "identifier": "calligraphe-regard",
+    "source": {
+      "rules": "2024",
+      "book": "Calligraphe",
+      "revision": 1
+    },
+    "description": {
+      "value": "<p>Sauvegarde SAG : Vitesse 0 jusqu’au début de votre prochain tour ; téléportation et déplacement forcé possibles. +1 cible par tranche de 2 niveaux au-delà de 1. Emplacement 5+ : 2d8 psychiques en échec.</p>",
+      "chat": ""
+    },
+    "level": 1,
+    "school": "enc",
+    "method": "spell",
+    "prepared": 2,
+    "sourceItem": "class:calligraphe",
+    "ability": "cha",
+    "properties": [
+      "vocal",
+      "somatic",
+      "material"
+    ],
+    "materials": {
+      "value": "Pinceau calligraphique et encre",
+      "cost": 0,
+      "consumed": false
+    },
+    "activation": {
+      "type": "action",
+      "value": 1,
+      "override": false
+    },
+    "range": {
+      "units": "ft",
+      "value": "60",
+      "override": false
+    },
+    "target": {
+      "affects": {
+        "type": "creature",
+        "count": "1"
+      },
+      "prompt": true,
+      "override": false
+    },
+    "duration": {
+      "units": "inst",
+      "value": ""
+    },
+    "activities": {
+      "HooCallAct000001": {
+        "_id": "HooCallAct000001",
+        "type": "save",
+        "name": "Regard",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": true,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "60",
+          "override": false
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          },
+          "prompt": true,
+          "override": false
+        },
+        "save": {
+          "ability": [
+            "wis"
+          ],
+          "dc": {
+            "calculation": "cha",
+            "formula": ""
+          },
+          "visible": true
+        },
+        "damage": {
+          "onSave": "none",
+          "parts": []
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "hoohoo-5e-automation": {
+      "calligraphe": "sigil"
+    },
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.9.0",
+        "sourceType": "class:calligraphe"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "calligraphe-cast",
+            "rules": "2024"
+          }
+        ]
+      }
+    }
+  }
+}

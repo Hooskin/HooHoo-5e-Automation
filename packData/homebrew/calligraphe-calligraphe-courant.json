@@ -1,0 +1,111 @@
+{
+  "_id": "HooCallDoc000004",
+  "_key": "!items!HooCallDoc000004",
+  "name": "Courant",
+  "type": "spell",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "identifier": "calligraphe-courant",
+    "source": {
+      "rules": "2024",
+      "book": "Calligraphe",
+      "revision": 1
+    },
+    "description": {
+      "value": "<p>Créature consentante visible : déplacement immédiat de 15 ft sans attaque d’opportunité, sans consommer sa Vitesse, ni traverser obstacle ou créature. +1 cible par tranche de 2 niveaux au-delà de 1. Emplacement 5+ : 30 ft.</p>",
+      "chat": ""
+    },
+    "level": 1,
+    "school": "abj",
+    "method": "spell",
+    "prepared": 2,
+    "sourceItem": "class:calligraphe",
+    "ability": "cha",
+    "properties": [
+      "vocal",
+      "somatic",
+      "material"
+    ],
+    "materials": {
+      "value": "Pinceau calligraphique et encre",
+      "cost": 0,
+      "consumed": false
+    },
+    "activation": {
+      "type": "action",
+      "value": 1,
+      "override": false
+    },
+    "range": {
+      "units": "ft",
+      "value": "30",
+      "override": false
+    },
+    "target": {
+      "affects": {
+        "type": "creature",
+        "count": "1"
+      },
+      "prompt": true,
+      "override": false
+    },
+    "duration": {
+      "units": "inst",
+      "value": ""
+    },
+    "activities": {
+      "HooCallAct000001": {
+        "_id": "HooCallAct000001",
+        "type": "utility",
+        "name": "Courant",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": true,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "range": {
+          "units": "ft",
+          "value": "30",
+          "override": false
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1"
+          },
+          "prompt": true,
+          "override": false
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "hoohoo-5e-automation": {
+      "calligraphe": "sigil"
+    },
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.9.0",
+        "sourceType": "class:calligraphe"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "calligraphe-cast",
+            "rules": "2024"
+          }
+        ]
+      }
+    }
+  }
+}

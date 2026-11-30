@@ -1,0 +1,41 @@
+{
+  "_id": "HooCallDoc000014",
+  "_key": "!items!HooCallDoc000014",
+  "name": "Source d’encre",
+  "type": "feat",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "identifier": "calligraphe-encre",
+    "source": {
+      "rules": "2024",
+      "book": "Calligraphe",
+      "revision": 1
+    },
+    "description": {
+      "value": "<p>Réserve égale au niveau de Calligraphe. Récupération au repos long.</p>",
+      "chat": ""
+    },
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "requirements": "Calligraphe 2",
+    "uses": {
+      "max": "@classes.calligraphe.levels",
+      "spent": 0,
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "activities": {}
+  },
+  "effects": [],
+  "flags": {
+    "hoohoo-5e-automation": {
+      "calligraphe": "feature"
+    }
+  }
+}

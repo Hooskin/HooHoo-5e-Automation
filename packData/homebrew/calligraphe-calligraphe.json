@@ -1,0 +1,129 @@
+{
+  "_id": "HooCallDoc000017",
+  "_key": "!items!HooCallDoc000017",
+  "name": "Calligraphe",
+  "type": "class",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "identifier": "calligraphe",
+    "source": {
+      "rules": "2024",
+      "book": "Calligraphe",
+      "revision": 1
+    },
+    "description": {
+      "value": "<p>Lanceur de sorts complet 2024, Charisme, d6. Sigils, Encre, Techniques et Conjonctions. Utiliser l’onglet Calligraphie pour initialiser et choisir les Sigils.</p>",
+      "chat": ""
+    },
+    "levels": 1,
+    "hd": {
+      "denomination": "d6",
+      "spent": 0
+    },
+    "spellcasting": {
+      "progression": "full",
+      "ability": "cha",
+      "preparation": {}
+    },
+    "primaryAbility": {
+      "value": [
+        "cha"
+      ],
+      "all": true
+    },
+    "advancement": {
+      "HooCallAdv000001": {
+        "_id": "HooCallAdv000001",
+        "type": "HitPoints",
+        "configuration": {},
+        "value": {}
+      },
+      "HooCallAdv000002": {
+        "_id": "HooCallAdv000002",
+        "type": "Trait",
+        "name": "Saving Throws",
+        "level": 1,
+        "classRestriction": "primary",
+        "configuration": {
+          "mode": "default",
+          "grants": [
+            "saves:con",
+            "saves:cha"
+          ],
+          "choices": []
+        },
+        "value": {}
+      },
+      "HooCallAdv000003": {
+        "_id": "HooCallAdv000003",
+        "type": "Trait",
+        "name": "Skills",
+        "level": 1,
+        "classRestriction": "primary",
+        "configuration": {
+          "mode": "default",
+          "grants": [],
+          "choices": [
+            {
+              "count": 2,
+              "pool": [
+                "skills:arc",
+                "skills:his",
+                "skills:ins",
+                "skills:inv",
+                "skills:per",
+                "skills:dec"
+              ]
+            }
+          ]
+        },
+        "value": {}
+      },
+      "HooCallAdv000004": {
+        "_id": "HooCallAdv000004",
+        "type": "Trait",
+        "name": "Weapons",
+        "level": 1,
+        "classRestriction": "primary",
+        "configuration": {
+          "mode": "default",
+          "grants": [
+            "weapon:sim"
+          ],
+          "choices": []
+        },
+        "value": {}
+      },
+      "HooCallAdv000005": {
+        "_id": "HooCallAdv000005",
+        "type": "ScaleValue",
+        "name": "Trait d’encre",
+        "configuration": {
+          "identifier": "trait-encre",
+          "type": "dice",
+          "scale": {
+            "1": {
+              "number": 1,
+              "faces": 8
+            },
+            "5": {
+              "number": 2,
+              "faces": 8
+            },
+            "11": {
+              "number": 3,
+              "faces": 8
+            },
+            "17": {
+              "number": 4,
+              "faces": 8
+            }
+          }
+        },
+        "value": {}
+      }
+    },
+    "startingEquipment": []
+  },
+  "effects": []
+}

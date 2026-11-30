@@ -1,3 +1,4 @@
+import {calligrapheMacros,isCalligraphe,initialize,chooseSigils,chooseTechniques,absorbSlot} from '../homebrew/calligraphe/core.mjs';
 import {dragonMacros,isChangeShape,changeForm,configureDragon} from '../homebrew/dragon/shape.mjs';
 import {itemMacros} from '../automations/items/index.mjs';
 import {subclassMacros,specs,eligible,registerSentryHook} from '../automations/classes/ruffian/subclasses/index.mjs';
@@ -19,6 +20,11 @@ function dataRetain(actor,max) { return ruffianLevel(actor)>=5?Math.ceil(max/3):
 function preserveGrit(item,changes) {
     if (!item.actor || changes.flags?.cat?.automation?.source !== MODULE_ID || !changes.system?.identifier) return;
     const id = changes.system.identifier;
+    if(id.startsWith('calligraphe-')){
+        if(!isCalligraphe(item.actor)){ui.notifications.warn('Calligraphe requis.');return false;}
+        if(item.flags.cat?.automation?.source===MODULE_ID&&changes.system.uses)changes.system.uses.spent=item.system.uses.spent;
+        return;
+    }
     if(id==='change-shape'){
         if(!isChangeShape(item)){ui.notifications.warn('HooHoo: requires Monster Classes II Dragon Change Shape.');return false;}
         return;
@@ -66,11 +72,11 @@ export async function registerCAT() {
         return;
     }
     api.registerSourceName(MODULE_ID,TITLE);
-    for (const macro of [gritMacro,physiqueMacro,dauntingMacro,fixatedMacro,barrageMacro,...advancedMacros,...subclassMacros,...blueMageMacros,...itemMacros,...dragonMacros]) {
+    for (const macro of [gritMacro,physiqueMacro,dauntingMacro,fixatedMacro,barrageMacro,...advancedMacros,...subclassMacros,...blueMageMacros,...itemMacros,...dragonMacros,...calligrapheMacros]) {
         if (api.registerFnMacro(macro)===false) console.error(TITLE+': registration failed: '+macro.identifier);
     }
     Hooks.on('preUpdateItem',preserveGrit);
     registerSentryHook();
-    game.modules.get(MODULE_ID).api = {applyRuffian,removeRuffian,changeDragonForm:changeForm,configureDragon};
+    game.modules.get(MODULE_ID).api = {applyRuffian,removeRuffian,changeDragonForm:changeForm,configureDragon,initializeCalligraphe:initialize,chooseSigils,chooseTechniques,absorbSlot};
     await api.registerAutomationModule(MODULE_ID);
 }
