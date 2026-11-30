@@ -42,3 +42,11 @@ test('Tidy sections filter only the shape-managed items',async()=>{
     assert.deepEqual(context.inventory[0].items,[visible]);
     assert.equal(context.itemContext.hidden.includeInCharacterSheetTab,false);
 });
+
+test('Artwork changes preserve ring style and support distinct subject paths',async()=>{
+    const {artworkOverrides,normalizeArtwork}=await import('../scripts/homebrew/dragon/rules.mjs');
+    assert.deepEqual(artworkOverrides('dragon.webp'),{'token.texture.src':'dragon.webp','token.ring.subject.texture':'dragon.webp'});
+    assert.deepEqual(artworkOverrides({token:'dragon.webp',subject:'subject.webp',scale:1.2}),{'token.texture.src':'dragon.webp','token.ring.subject.texture':'subject.webp','token.ring.subject.scale':1.2});
+    assert.deepEqual(artworkOverrides(null),{});
+    assert.throws(()=>normalizeArtwork({scale:0}));
+});

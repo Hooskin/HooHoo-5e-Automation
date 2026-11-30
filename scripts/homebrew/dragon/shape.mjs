@@ -1,5 +1,5 @@
 import {MODULE_ID} from '../../core/constants.mjs';
-import {FORMS,hiddenIds,shapeStats,overflowDamage,restoreHP} from './rules.mjs';
+import {FORMS,hiddenIds,shapeStats,overflowDamage,restoreHP,normalizeArtwork,artworkOverrides} from './rules.mjs';
 const KEY='dragonShape',CONFIG_KEY='dragonShapeConfig',EFFECT='dragonForm',ID='HooDragonShape01';
 const lock=new Set(), recovery=new Set();
 const getClass=a=>a?.items?.find(i=>i.type==='class'&&i.system.identifier==='dragon'&&i.system.source?.book==='MCII');
@@ -33,7 +33,8 @@ export function formEffect(a,form){
         else changes.push(change('system.traits.dr.value','add','fire'));
     }
     // Keep the Tabaxi item itself (its advancement and proficiencies); prevent its climb transfer from overriding the form.
-    const texture=cfg[form];if(typeof texture==='string'&&texture.trim())changes.push(change('token.texture.src','override',texture.trim(),90));
+    // The ring subject is independent of token.texture.src. Preserve all other ring settings.
+    for(const [key,value] of Object.entries(artworkOverrides(cfg[form])))changes.push(change(key,'override',value,90));
     return {_id:ID,name:FORMS[form],type:'base',img:item?.img??'icons/svg/dragon.svg',origin:item?.uuid,transfer:false,disabled:false,
         duration:{value:null,units:'seconds',expiry:null},system:{magical:false,changes},
         flags:{[MODULE_ID]:{[EFFECT]:true,form,revision:1}}};
@@ -77,7 +78,8 @@ export async function changeForm(a,form,{overflow=0,quiet=false}={}){
 }
 export async function configureDragon(a,images){
     if(!game.user.isGM||!isDragonActor(a)||!a.isOwner)throw Error('GM and Monster Classes II Dragon required.');
-    const next=Object.fromEntries(Object.keys(FORMS).map(k=>[k,String(images?.[k]??'').trim()]));
+    const next={...config(a)};
+    for(const k of Object.keys(FORMS))if(Object.hasOwn(images??{},k))next[k]=normalizeArtwork(images[k]);
     await a.setFlag(MODULE_ID,CONFIG_KEY,next);
     if(state(a)?.form)await upsertEffect(a,state(a).form);
 }

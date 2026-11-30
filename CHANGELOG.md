@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.2
+- Synchronize Dragon Change Shape token textures with Dynamic Token Ring subject textures.
+- Allow optional separate ring subject/scale and partial per-form artwork configuration without resetting other forms.
+
 ## 0.8.1
 - Filter Tidy Quadrone item sections using the form effect; preserve unrelated inventory.
 - Restrict prototype to the Gold Dragon subclass, use numeric natural AC and native rest configuration.

@@ -26,3 +26,27 @@ export function shapeStats(form,level){
 }
 export function overflowDamage(amount,temp,hp){return Math.max(0,Math.floor(Number(amount)||0)-Math.max(0,Number(temp)||0)-Math.max(0,Number(hp)||0));}
 export function restoreHP(saved,overflow=0){return Math.max(0,Number(saved)-Math.max(0,Number(overflow)||0));}
+
+/** Accept legacy texture strings and optional separate dynamic-ring artwork. */
+export function normalizeArtwork(value){
+    if(value==null||value==='')return null;
+    if(typeof value==='string')value={token:value};
+    if(typeof value!=='object'||Array.isArray(value))throw Error('Artwork must be a path or configuration object.');
+    const clean=x=>typeof x==='string'?x.trim():'';
+    const token=clean(value.token),subject=clean(value.subject)||token;
+    const result={token,subject};
+    if(value.scale!=null){
+        const scale=Number(value.scale);
+        if(!Number.isFinite(scale)||scale<=0)throw Error('Ring subject scale must be a positive number.');
+        result.scale=scale;
+    }
+    return result;
+}
+export function artworkOverrides(value){
+    const art=normalizeArtwork(value),changes={};
+    if(!art)return changes;
+    if(art.token)changes['token.texture.src']=art.token;
+    if(art.subject)changes['token.ring.subject.texture']=art.subject;
+    if(art.scale!=null)changes['token.ring.subject.scale']=art.scale;
+    return changes;
+}
