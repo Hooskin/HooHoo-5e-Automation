@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.2 — Calligraphe : Encre vivante
+- Nine-petal ritual diagram with original WEBP seals, current token portrait, per-sigil animated FX, native ink bottle and awakening brush.
+- Read actual actor resources, known spells, live combat Trace and awakening; launch existing native activities. Animate confirmed conjunctions only.
+- Keep progression and legacy reattachment controls; isolated styles and reduced-motion support. No new spell-effect automation.
+
 ## 0.9.1 — Legacy Calligraphe compatibility
 - Recognize original hoohoo-calligraphe class, spell/feature identifiers and native technique choices.
 - GM opt-in reattachment in place, preserving existing actor, class, item and activity IDs, uses spent and advancement UUIDs. Requires data-only legacy module 1.0.1; do not import a second class.

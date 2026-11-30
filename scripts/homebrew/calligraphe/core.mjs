@@ -183,9 +183,13 @@ async function cast({document:i,workflow:w}){
     const entry=sigil(i),a=i?.actor;if(!entry||!isSpell(i)||level(a)<2||w?.item?.uuid!==i.uuid||w.aborted||w.countered||Number(w.castData?.castLevel)<1||U().workflowUtils.isSustainedRoll(w))return;
     const c=combatFor(a,w);if(!c)return;
     const ended=Number(state(a).ended??0),ownTurn=c.combatant?.actor?.uuid===a.uuid;
-    const current={...newTrace(entry.school,c.id,ended,ownTurn),name:i.name,targets:list(w).map(t=>t.uuid),eligible:list(w).filter(t=>U().workflowUtils.getDamageDealt(w,t)>0||w.failedSaves?.documents?.some(x=>x.uuid===t.uuid)).map(t=>t.uuid)};
+    const current={...newTrace(entry.school,c.id,ended,ownTurn),name:i.name,sigilId:entry.id,targets:list(w).map(t=>t.uuid),eligible:list(w).filter(t=>U().workflowUtils.getDamageDealt(w,t)>0||w.failedSaves?.documents?.some(x=>x.uuid===t.uuid)).map(t=>t.uuid)};
     const old=state(a).trace;
-    if(traceLive(old,c.id,ended))await resolveConjunction(a,i,w,c,old,current);
+    if(traceLive(old,c.id,ended)&&await resolveConjunction(a,i,w,c,old,current)){
+        // UI-only metadata: animate only an actually resolved conjunction.
+        const from=old.sigilId??SIGILS.find(s=>s.school===old.school&&s.name===old.name)?.id;
+        if(from)current.conjunctionVisual={from,at:Date.now()};
+    }
     await a.update({[path+'.trace']:current});
 }
 export const calligrapheMacros=[
