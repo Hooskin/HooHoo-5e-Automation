@@ -7,3 +7,6 @@ registerOpoHooks();
 
 import {registerPassiveHooks} from './automations/classes/blue-mage/passives.mjs';
 registerPassiveHooks();
+
+import {registerDragonHooks} from './homebrew/dragon/shape.mjs';
+registerDragonHooks();

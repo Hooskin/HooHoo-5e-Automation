@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.0 — Experimental homebrew
+- Add Kovenwald Dragon Change Shape, three native activities and form-specific filtering under scripts/homebrew/dragon.
+- Separate Commoner HP pool, original mental stats/proficiencies/spells, Enhanced/Dragon shared resources, native size and token art effect changes.
+- Configure form textures via GM API. Runtime validation required; full Dragon class automation deferred.
+
 ## 0.7.3
 - Make Apply preparation a full-width sticky primary action in the Azure journal.
 - Display unsaved changes, pending activation/removal, and actual prepared/attuned states; separate GM tools and prevent repeated apply requests.

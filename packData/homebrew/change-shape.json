@@ -1,0 +1,144 @@
+{
+  "_id": "HooDragonDoc0001",
+  "_key": "!items!HooDragonDoc0001",
+  "name": "Change Shape",
+  "type": "feat",
+  "img": "icons/svg/dragon.svg",
+  "system": {
+    "identifier": "change-shape",
+    "source": {
+      "book": "MCII",
+      "rules": "2014",
+      "page": "10"
+    },
+    "description": {
+      "value": "<p>Choose Commoner, Enhanced or True Dragon Form. Enhanced is a Kovenwald homebrew form retaining draconic features without flight or increased size. Commoner uses the Monster Classes II humanoid transformation rules.</p>",
+      "chat": ""
+    },
+    "type": {
+      "value": "class",
+      "subtype": ""
+    },
+    "requirements": "Dragon 1",
+    "activities": {
+      "HooDragonAct0001": {
+        "_id": "HooDragonAct0001",
+        "name": "Commoner Form",
+        "identifier": "hoo-dragon-commoner",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "range": {
+          "units": "self"
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "prompt": false
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        }
+      },
+      "HooDragonAct0002": {
+        "_id": "HooDragonAct0002",
+        "name": "Enhanced Form",
+        "identifier": "hoo-dragon-enhanced",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "range": {
+          "units": "self"
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "prompt": false
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        }
+      },
+      "HooDragonAct0003": {
+        "_id": "HooDragonAct0003",
+        "name": "True Dragon Form",
+        "identifier": "hoo-dragon-dragon",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": 1
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "range": {
+          "units": "self"
+        },
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "prompt": false
+        },
+        "duration": {
+          "units": "inst"
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        }
+      }
+    }
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "hoohoo-5e-automation",
+        "version": "0.8.0",
+        "sourceType": "class:dragon"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "hoohoo-5e-automation",
+            "identifier": "dragon-change-shape",
+            "rules": "2014"
+          }
+        ]
+      }
+    }
+  }
+}

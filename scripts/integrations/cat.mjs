@@ -1,3 +1,4 @@
+import {dragonMacros,isChangeShape,changeForm,configureDragon} from '../homebrew/dragon/shape.mjs';
 import {itemMacros} from '../automations/items/index.mjs';
 import {subclassMacros,specs,eligible,registerSentryHook} from '../automations/classes/ruffian/subclasses/index.mjs';
 import {blueMageMacros} from '../automations/classes/blue-mage/mimicries.mjs';
@@ -18,6 +19,10 @@ function dataRetain(actor,max) { return ruffianLevel(actor)>=5?Math.ceil(max/3):
 function preserveGrit(item,changes) {
     if (!item.actor || changes.flags?.cat?.automation?.source !== MODULE_ID || !changes.system?.identifier) return;
     const id = changes.system.identifier;
+    if(id==='change-shape'){
+        if(!isChangeShape(item)){ui.notifications.warn('HooHoo: requires Monster Classes II Dragon Change Shape.');return false;}
+        return;
+    }
     if (id === 'collier-du-molosse') {
         if (item.flags.cat?.automation?.source===MODULE_ID && changes.system.uses) changes.system.uses.spent=item.system.uses.spent;
         return;
@@ -61,11 +66,11 @@ export async function registerCAT() {
         return;
     }
     api.registerSourceName(MODULE_ID,TITLE);
-    for (const macro of [gritMacro,physiqueMacro,dauntingMacro,fixatedMacro,barrageMacro,...advancedMacros,...subclassMacros,...blueMageMacros,...itemMacros]) {
+    for (const macro of [gritMacro,physiqueMacro,dauntingMacro,fixatedMacro,barrageMacro,...advancedMacros,...subclassMacros,...blueMageMacros,...itemMacros,...dragonMacros]) {
         if (api.registerFnMacro(macro)===false) console.error(TITLE+': registration failed: '+macro.identifier);
     }
     Hooks.on('preUpdateItem',preserveGrit);
     registerSentryHook();
-    game.modules.get(MODULE_ID).api = {applyRuffian,removeRuffian};
+    game.modules.get(MODULE_ID).api = {applyRuffian,removeRuffian,changeDragonForm:changeForm,configureDragon};
     await api.registerAutomationModule(MODULE_ID);
 }

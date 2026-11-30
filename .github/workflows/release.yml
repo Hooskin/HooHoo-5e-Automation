@@ -30,6 +30,7 @@ jobs:
           test -f packs/ruffian/CURRENT
           test -f packs/blue-mage/CURRENT
           test -f packs/items/CURRENT
+          test -f packs/homebrew/CURRENT
       - name: Package and publish a new version
         env:
           GH_TOKEN: ${{ github.token }}
