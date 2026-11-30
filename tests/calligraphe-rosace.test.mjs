@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {ART_ORDER,traceSigilId,liquidOffset,conjunctionArc,point,angle,renderRosace} from '../scripts/homebrew/calligraphe/rosace.mjs';
+import {ART_ORDER,traceSigilId,liquidOffset,conjunctionArc,point,angle,renderRosace,renderSigilDetail} from '../scripts/homebrew/calligraphe/rosace.mjs';
 test('all nine sigils and stable Trace identity',()=>{
     assert.equal(new Set(ART_ORDER).size,9);
     assert.equal(traceSigilId({school:'desastre',sigilId:'brasier',name:'Custom'},[]),'brasier');
@@ -22,6 +22,17 @@ test('render uses real state, no simulated cast controls, and escapes actor/toke
     assert.equal((h.match(/data-calligraphy-action="select"/g)||[]).length,9);
     assert.match(h,/src="token.webp"/);assert.match(h,/&lt;Actor&gt;/);
     assert.match(h,/2 \/ 5/);assert.match(h,/class="petal trace"/);
-    assert.match(h,/wheel awakened/);assert.match(h,/data-calligraphy-action="cast" data-id="id1"/);
+    assert.match(h,/wheel awakened/);assert.doesNotMatch(h,/calligraphy-detail/);assert.doesNotMatch(h,/data-calligraphy-action="cast"/);assert.match(h,/REGARD/);assert.match(renderSigilDetail({id:'regard',items:args.items,trace:args.trace,inkAvailable:2,used:false}),/Trace active/);
     assert.doesNotMatch(h,/Simuler/);assert.notEqual(h.match(/clipPath id="([^"]+)"/)[1],h2.match(/clipPath id="([^"]+)"/)[1]);
+});
+
+import {oppressionEffect} from '../scripts/homebrew/calligraphe/oppression.mjs';
+test('Oppression uses native movement bonus and source-start expiry',()=>{
+    const e=oppressionEffect('Actor.caster','Actor.caster.Item.spell','icon.webp');
+    assert.equal(e.system.origin.actor,'Actor.caster');
+    assert.equal(e.duration.expiry,'sourceStart');
+    assert.equal(e.system.changes[0].key,'system.attributes.movement.bonus');
+    assert.equal(e.system.changes[0].value,'-10');
+    assert.equal(oppressionEffect('a','i','x',3).system.changes[0].value,'-3');
+    assert.equal(e.flags['hoohoo-5e-automation'].calligraphyOppression,'Actor.caster');
 });

@@ -1,5 +1,6 @@
 import {MODULE_ID} from '../../core/constants.mjs';
 import {SIGILS,TECHNIQUES,inkMax,sigilMax,techniqueMax,restoreMax,validateKnowledge,conjunction,CONJUNCTIONS,newTrace,traceLive} from './rules.mjs';
+import {oppressionEffect} from './oppression.mjs';
 import {CLASS_IDS,LEGACY_CLASS,LEGACY_MODULE,LEGACY_RECORDS,legacyItem,canonicalItem,existingTechniqueIds,mappedActivities} from './legacy.mjs';
 export const PACK=MODULE_ID+'.homebrew';
 const STATE='calligraphy',AWAKE='calligraphyAwake',pending=new Set();
@@ -167,8 +168,7 @@ async function resolveConjunction(a,i,w,c,old,current){
     const userId=U().queryUtils.firstOwner(a,true);if(!userId)return false;
     const selected=await U().dialogUtils.selectDialog(CONJUNCTIONS[kind],'Dépenser 1 Encre ? Confirmez une cible légale et visible si nécessaire.',{label:'Cible',name:'target',options:{options:[{value:'',label:'Ne pas déclencher'},...candidates.map(t=>({value:t.uuid,label:esc(t.name)}))]}},{userId});
     const target=candidates.find(t=>t.uuid===selected);if(!target||available(a)<1||state(a).lastConjunction===turnKey(c))return false;
-    // Oppression needs source-turn expiry and speed semantics; keep explicit manual resolution in v0.9.
-    if(kind==='oppression'&&!await U().dialogUtils.confirm('Oppression','Appliquer manuellement −10 ft à la Vitesse jusqu’au début de votre prochain tour ?', {userId}))return false;
+    if(kind==='oppression'&&!c.combatants.some(x=>x.actor?.uuid===a.uuid))return false;
     await changeInk(a,-1);
     await a.update({[path+'.lastConjunction']:turnKey(c)});
     if(kind==='dechirure'){
@@ -176,7 +176,20 @@ async function resolveConjunction(a,i,w,c,old,current){
     }else if(kind==='reverberation'){
         const value=Math.max(1,a.system.attributes.prof+a.system.abilities.cha.mod),hp=target.actor.system.attributes.hp;
         if(value>hp.temp)await U().documentUtils.update(target.actor,{'system.attributes.hp.temp':value});
-    }else await ChatMessage.create({speaker:ChatMessage.getSpeaker({actor:a}),content:'Oppression — '+esc(target.name)+' : Vitesse −10 ft jusqu’au début du prochain tour du Calligraphe (application manuelle).'});
+    }else{
+        // Native system expiry follows the source actor, not the target's next turn.
+        // Refresh this source's own prior effect only; never remove another module's effects.
+        const existing=target.actor.effects.filter(e=>e.getFlag(MODULE_ID,'calligraphyOppression')===a.uuid);
+        const amount=target.actor.system.attributes.movement.units==='m'?3:10;
+        const data=oppressionEffect(a.uuid,i.uuid,i.img,amount);
+        const applied=await U().documentUtils.createEmbeddedDocuments(target.actor,'ActiveEffect',[data]);
+        if(!applied?.length){
+            ui.notifications.warn('Oppression : effet non créé. Appliquez manuellement la réduction de Vitesse.');
+            await ChatMessage.create({speaker:ChatMessage.getSpeaker({actor:a}),content:'Oppression — '+esc(target.name)+' : Vitesse −10 ft jusqu’au début du prochain tour du Calligraphe (effet non créé, application manuelle).'});
+        }else if(existing.length){
+            await U().documentUtils.deleteEmbeddedDocuments(target.actor,'ActiveEffect',existing.map(e=>e.id));
+        }
+    }
     return true;
 }
 async function cast({document:i,workflow:w}){

@@ -52,27 +52,32 @@ function portrait(a){
 }
 export function renderRosace({actor:a,items,selected,trace,awake,inkAvailable,inkMaximum,awakeItem,awakeDisabled,awakeRemaining,awakeMax,motion,used,busy=false}){
     const ids=new Set(items.map(x=>x.id)),active=traceSigilId(trace,items);
-    const chosen=SIGILS.find(s=>s.id===selected)??SIGILS[0];
-    const current=items.find(i=>i.id===chosen.id),can=!!current;
+    const chosen=SIGILS.find(s=>s.id===selected);
     const paths=[],nodes=[];
     for(const id of ART_ORDER){
-        const d=SIGILS.find(s=>s.id===id),c=colors[d.school],p=point(238,angle(id)),live=id===active,learned=ids.has(id),sel=id===chosen.id;
+        const d=SIGILS.find(s=>s.id===id),c=colors[d.school],p=point(238,angle(id)),live=id===active,learned=ids.has(id),sel=id===chosen?.id;
         paths.push('<path d="M380 265 C355 240 310 171 311 116 Q312 70 380 36 Q448 70 449 116 C450 171 405 240 380 265 Z" transform="rotate('+angle(id)+' 380 380)" fill="'+c+'" fill-opacity="'+(live?.14:sel?.07:learned?.035:.012)+'" stroke="'+c+'" stroke-width="'+(sel?2:1.15)+'" stroke-opacity="'+(live?1:learned?.68:.27)+'" class="petal'+(live?' trace':'')+'"/>');
-        nodes.push('<button type="button" class="node '+(!learned?'locked ':'')+(live?'active ':'')+(sel?'selected':'')+'" style="left:'+p[0]/7.6+'%;top:'+p[1]/7.6+'%" data-calligraphy-action="select" data-id="'+id+'" aria-pressed="'+sel+'" aria-label="'+esc(d.name+(live?' — Trace active':learned?' — connu':' — non appris'))+'">'+effectMarkup(id,c)+'<img src="'+art(id)+'" alt="" draggable="false"><span style="color:'+c+'">'+esc(d.name)+'</span></button>');
+        nodes.push('<button type="button" class="node '+(!learned?'locked ':'')+(live?'active ':'')+(sel?'selected':'')+'" style="left:'+p[0]/7.6+'%;top:'+p[1]/7.6+'%" data-calligraphy-action="select" data-id="'+id+'" aria-haspopup="dialog" aria-label="'+esc(d.name+(live?' — Trace active':learned?' — connu':' — non appris'))+'">'+effectMarkup(id,c)+'<img src="'+art(id)+'" alt="" draggable="false"><span style="color:'+c+'">'+esc(d.name.toLocaleUpperCase('fr'))+'</span></button>');
     }
     const visual=trace?.conjunctionVisual;
     const arc=visual&&Number.isFinite(visual.at)&&Math.abs(Date.now()-visual.at)<3500?conjunctionArc(visual.from,active):'';
     const arcMarkup=arc?'<path d="'+arc+'" stroke="#a27b3b" stroke-width="3.5" stroke-linecap="round" fill="none" pathLength="1" class="combo-arc"/>':'';
-    const combo=trace?conjunction(trace.school,chosen.school):null;
-    const comboText=!combo?'Aucune avec la Trace actuelle':CONJUNCTIONS[combo]+' · 1 Encre';
-    const comboStatus=combo?(used?'Déjà utilisée ce tour':inkAvailable<1?'Encre insuffisante':!can?'Sigil non appris':'Cible et validation requises à la résolution'):'';
-    const btn=(action,label,id,disabled=false)=>'<button type="button" class="action" data-calligraphy-action="'+action+'" data-id="'+esc(id)+'"'+(disabled?' disabled':'')+'>'+esc(label)+'</button>';
     return '<div class="calligraphy-art'+(motion?'':' motion-off')+'"><div class="meters"><div class="ink-meter">'+vessel(inkAvailable,inkMaximum)+'<div><small>Réserve d’encre</small><strong>'+esc(inkAvailable)+' / '+esc(inkMaximum)+'</strong></div></div>'+
         '<div class="sigil-meter"><small>Sigils connus</small><strong>'+ids.size+' / 9</strong></div>'+
         '<button type="button" class="brush-control'+(awake?' is-awake':'')+'" data-calligraphy-action="awaken" data-id="'+esc(awakeItem?.id??'')+'" aria-pressed="'+awake+'" title="Utiliser l’Encrage éveillé"'+(awakeDisabled?' disabled':'')+'>'+BRUSH+'<span><small>Encrage éveillé</small><strong>'+esc(awakeRemaining)+' / '+esc(awakeMax)+'</strong><small>'+(awake?'Actif':awakeItem?(awakeDisabled?'Indisponible':'Cliquer pour activer'):'Capacité absente')+'</small></span></button></div>'+
         '<div class="calligraphy-art-layout"><section class="calligraphy-diagram"><div class="wheel'+(awake?' awakened':'')+'"><svg class="rosace-lines" viewBox="0 0 760 760" aria-hidden="true"><circle cx="380" cy="380" r="103" fill="none" stroke="#9a8b70" stroke-width=".8" opacity=".5"/>'+paths.join('')+arcMarkup+'</svg><div class="center" title="'+esc(a.name)+'">'+portrait(a)+'</div>'+nodes.join('')+'</div>'+
         '<div class="legend"><span><i style="background:'+colors.desastre+'"></i>Désastre</span><span><i style="background:'+colors.serenite+'"></i>Sérénité</span><span><i style="background:'+colors.tourment+'"></i>Tourment</span><span>◌ Non appris</span><span class="trace-label">Halo : Trace active</span></div></section>'+
-        '<aside class="calligraphy-detail" aria-live="polite"><div class="eyebrow" style="color:'+colors[chosen.school]+'">Écrit du '+esc(SCHOOLS[chosen.school])+'</div><h3>'+esc(current?.name??chosen.name)+'</h3><span class="tag">'+(can?'Sigil connu':'Sigil non appris')+' · Niveau 1'+(active===chosen.id?' · Trace active':'')+'</span><img class="preview" src="'+art(chosen.id)+'" alt="" draggable="false"><p>'+esc(chosen.description)+'</p><div class="rule"><h4>Conjonction</h4><p>'+esc(comboText)+'</p><small>'+esc(comboStatus)+'</small></div>'+
-        (can?btn('sheet','Ouvrir la fiche',current.itemId)+ (a.isOwner?btn('cast','Lancer',current.itemId,busy):''):'')+'</aside></div>'+
+        '</div>'+
         '<div class="calligraphy-art-footer"><span>Trace : '+esc(trace?trace.name+' · '+SCHOOLS[trace.school]:'Aucune')+'</span><button type="button" class="motion-control" data-calligraphy-action="motion" aria-pressed="'+motion+'">Animations : '+(motion?'ON':'OFF')+'</button></div></div>';
+}
+
+/** Read-only dialog content. Native DialogV2 buttons own all actions. */
+export function renderSigilDetail({id,items,trace,inkAvailable,used}){
+    const chosen=SIGILS.find(s=>s.id===id);
+    if(!chosen)return '';
+    const current=items.find(i=>i.id===id),active=traceSigilId(trace,items);
+    const combo=trace?conjunction(trace.school,chosen.school):null;
+    const descriptions={dechirure:'1d8 dégâts psychiques à une cible ennemie admissible à 60 ft.',reverberation:'BM + CHA PV temporaires (minimum 1) à un allié visible à 30 ft.',oppression:'Vitesse −10 ft jusqu’au début de votre prochain tour, sur un ennemi ciblé à 60 ft.'};
+    const status=combo?(used?'Déjà utilisée ce tour':inkAvailable<1?'Encre insuffisante':!current?'Sigil non appris':'Proposée après résolution si une cible est admissible'):'';
+    return '<div class="hoohoo-calligraphy-dialog"><div class="calligraphy-detail"><div class="eyebrow" style="color:'+colors[chosen.school]+'">Écrit du '+esc(SCHOOLS[chosen.school])+'</div><img class="preview" src="'+art(id)+'" alt="" draggable="false"><h3>'+esc((current?.name??chosen.name).toLocaleUpperCase('fr'))+'</h3><span class="tag">'+(current?'Sigil connu':'Sigil non appris')+' · Niveau 1'+(active===id?' · Trace active':'')+'</span><p>'+esc(chosen.description)+'</p><div class="rule"><h4>Conjonction</h4><p>'+esc(combo?CONJUNCTIONS[combo]+' · 1 Encre':'Aucune avec la Trace actuelle')+'</p>'+(combo?'<p>'+esc(descriptions[combo])+'</p><small>'+esc(status)+'</small>':'')+'</div></div></div>';
 }

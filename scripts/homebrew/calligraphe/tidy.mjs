@@ -2,12 +2,12 @@ import {MODULE_ID} from '../../core/constants.mjs';
 import {SIGILS,TECHNIQUES,SCHOOLS,sigilMax,techniqueMax,traceLive} from './rules.mjs';
 import {isCalligraphe,level,state,ink,available,known,sigil,initialize,chooseSigils,chooseTechniques,absorbSlot,awakened,legacyClass,techniquesKnown} from './core.mjs';
 import {canonicalItem} from './legacy.mjs';
-import {esc,renderRosace} from './rosace.mjs';
+import {esc,renderRosace,renderSigilDetail} from './rosace.mjs';
 let registered=false;
 const views=new WeakMap(),roots=new Map(),queued=new Set();
 const btn=(a,t,id='')=>'<button type="button" data-calligraphy-action="'+a+'" data-id="'+esc(id)+'">'+esc(t)+'</button>';
 function view(a){
-    if(!views.has(a))views.set(a,{selected:null,motion:!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches,progressOpen:false,busy:false,sigilsDraft:null,techDraft:null});
+    if(!views.has(a))views.set(a,{selected:null,dialogOpen:false,motion:!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches,progressOpen:false,busy:false,sigilsDraft:null,techDraft:null});
     return views.get(a);
 }
 function live(a){
@@ -18,7 +18,6 @@ function render(a){
     if(!isCalligraphe(a))return '';
     const v=view(a),l=level(a),pool=ink(a),gm=game.user.isGM&&a.isOwner,items=known(a),selected=new Set(items.map(i=>sigil(i).id)),tech=new Set(techniquesKnown(a)),legacy=legacyClass(a),edit=gm&&!legacy;
     const {trace,used}=live(a),awake=awakened(a),awakeItem=a.items.find(i=>canonicalItem(i)==='calligraphe-encrage'),awakeMax=Number(awakeItem?.system.uses?.max??0),awakeRemaining=Math.max(0,awakeMax-Number(awakeItem?.system.uses?.spent??0));
-    if(!v.selected)v.selected=trace?.sigilId??(items[0]?sigil(items[0]).id:null);
     const sigilDraft=v.sigilsDraft??selected,techDraft=v.techDraft??tech;
     const rows=edit?Object.entries(SCHOOLS).map(([id,name])=>'<section class="calligraphy-school" data-school="'+id+'"><h4>'+esc(name)+'</h4>'+SIGILS.filter(s=>s.school===id).map(s=>'<label class="calligraphy-row"><input type="checkbox" data-sigil="'+s.id+'" '+(sigilDraft.has(s.id)?'checked':'')+'><span>'+esc(s.name)+'</span></label>').join('')+'</section>').join(''):'';
     const art=renderRosace({actor:a,items:items.map(i=>({...sigil(i),name:i.name,itemId:i.id})),selected:v.selected,trace,awake,inkAvailable:available(a),inkMaximum:pool?.system.uses?.max??0,awakeItem,awakeRemaining,awakeMax,awakeDisabled:v.busy||!a.isOwner||!awakeItem||awake||awakeRemaining<1||a.statuses?.has('incapacitated')||!awakeItem.system.activities?.size,motion:v.motion,used,busy:v.busy});
@@ -34,6 +33,33 @@ function redraw(root,a){
     view(a).progressOpen=root.querySelector('[data-progression]')?.open??view(a).progressOpen;
     root.innerHTML=render(a);
 }
+
+async function showSigil(a,id){
+    const v=view(a);
+    if(v.dialogOpen||v.busy)return;
+    const entry=SIGILS.find(s=>s.id===id);if(!entry)return;
+    const item=known(a).find(i=>sigil(i).id===id),{trace,used}=live(a);
+    const buttons=[];
+    if(item&&a.isOwner)buttons.push({action:'cast',label:'Lancer',icon:'fa-solid fa-wand-sparkles',default:true,callback:()=> 'cast'});
+    if(item)buttons.push({action:'sheet',label:'Fiche du sort',icon:'fa-solid fa-book-open',callback:()=> 'sheet'});
+    buttons.push({action:'close',label:'Fermer',default:!item||!a.isOwner,callback:()=> 'close'});
+    v.dialogOpen=true;
+    try{
+        const result=await foundry.applications.api.DialogV2.wait({
+            window:{title:entry.name.toLocaleUpperCase('fr')},
+            position:{width:420},modal:false,rejectClose:false,
+            content:renderSigilDetail({id,items:known(a).map(i=>({...sigil(i),name:i.name,itemId:i.id})),trace,used,inkAvailable:available(a)}),
+            buttons
+        });
+        const current=known(a).find(i=>sigil(i).id===id);
+        if(result==='sheet'&&current)current.sheet.render(true);
+        if(result==='cast'&&current&&a.isOwner&&!v.busy){
+            v.busy=true;
+            try{await [...current.system.activities][0]?.use();}finally{v.busy=false;refresh(a);}
+        }
+    }finally{v.dialogOpen=false;}
+}
+
 function wire(root,a){
     if(!root||!isCalligraphe(a))return;
     roots.set(root,a);
@@ -45,7 +71,7 @@ function wire(root,a){
         const b=ev.target.closest('[data-calligraphy-action]');if(!b||b.disabled)return;
         ev.preventDefault();ev.stopPropagation();
         const v=view(a),id=b.dataset.id,action=b.dataset.calligraphyAction;
-        if(action==='select'){v.selected=id;redraw(root,a);return;}
+        if(action==='select'){try{await showSigil(a,id);}catch(e){ui.notifications.warn(e.message);console.error('HooHoo | Calligraphie',e);}return;}
         if(action==='motion'){v.motion=!v.motion;redraw(root,a);return;}
         if(v.busy)return;
         v.busy=true;b.disabled=true;

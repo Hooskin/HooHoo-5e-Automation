@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.3 — Sigil dialogs and Oppression
+- Replace the permanent spell detail pane with a native DialogV2 on clicking a petal; native cast and item sheet actions.
+- Uppercase Sigil names using Google Fonts Reggae One with local fallback; keep styles scoped.
+- Oppression uses the D&D5e 6.1 native movement bonus and sourceStart expiry, with source actor origin; runtime validation required.
+
 ## 0.9.2 — Calligraphe : Encre vivante
 - Nine-petal ritual diagram with original WEBP seals, current token portrait, per-sigil animated FX, native ink bottle and awakening brush.
 - Read actual actor resources, known spells, live combat Trace and awakening; launch existing native activities. Animate confirmed conjunctions only.
