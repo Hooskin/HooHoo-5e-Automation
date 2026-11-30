@@ -1,9 +1,10 @@
 import {MODULE_ID} from '../../core/constants.mjs';
 import {SIGILS,TECHNIQUES,inkMax,sigilMax,techniqueMax,restoreMax,validateKnowledge,conjunction,CONJUNCTIONS,newTrace,traceLive} from './rules.mjs';
+import {consumedSlot,usesSpent} from './trace-state.mjs';
 import {oppressionEffect} from './oppression.mjs';
 import {CLASS_IDS,LEGACY_CLASS,LEGACY_MODULE,LEGACY_RECORDS,legacyItem,canonicalItem,existingTechniqueIds,mappedActivities} from './legacy.mjs';
 export const PACK=MODULE_ID+'.homebrew';
-const STATE='calligraphy',AWAKE='calligraphyAwake',pending=new Set();
+const STATE='calligraphy',AWAKE='calligraphyAwake',TRACE_MARKER='calligraphyTraceMarker',pending=new Set(),processed=new WeakSet();
 export const calligrapheClass=a=>a?.items?.find(i=>i.type==='class'&&CLASS_IDS.includes(i.system.identifier));
 export const level=a=>Number(calligrapheClass(a)?.system.levels??0);
 export const isCalligraphe=a=>a?.type==='character'&&level(a)>0;
@@ -152,9 +153,40 @@ function preCast({document:i,workflow:w}){
 function attack({document:i,workflow:w}){
     if(isSpell(i)&&w.item?.uuid===i.uuid&&awakened(i.actor)&&U().workflowUtils.isAttackType(w,'spellAttack'))w.tracker?.advantage?.add('calligraphe-awake','Encrage éveillé');
 }
-function combatFor(a,w){const c=w?.tokenDocument?.combatant?.combat??w?.token?.document?.combatant?.combat??game.combat;return c?.started&&c.combatants.some(x=>x.actor?.uuid===a.uuid)?c:null;}
+function combatFor(a,w){
+    const token=w?.tokenDocument??w?.token?.document;
+    const matches=c=>c?.started&&c.combatants.some(x=>x.actor?.uuid===a.uuid||(token?.uuid&&x.token?.uuid===token.uuid));
+    return [token?.combatant?.combat,game.combat,...(game.combats??[])].find(matches)??null;
+}
+export async function setRemaining(a,id,remaining){
+    own(a);
+    const i=a.items.get(id);
+    if(!i||!['calligraphe-encre','calligraphe-encrage'].includes(canonicalItem(i)))throw Error('Ressource de Calligraphie introuvable.');
+    return exclusive(a,()=>i.update({'system.uses.spent':usesSpent(i.system.uses.max,remaining)}));
+}
+async function syncTraceMarker(a,trace){
+    const markers=a.effects.filter(e=>e.getFlag(MODULE_ID,TRACE_MARKER)===true);
+    if(markers.length)await U().documentUtils.deleteEmbeddedDocuments(a,'ActiveEffect',markers.map(e=>e.id));
+    if(!trace)return;
+    const img='modules/'+MODULE_ID+'/styles/calligraphe-assets/'+trace.sigilId+'.webp';
+    await U().documentUtils.createEmbeddedDocuments(a,'ActiveEffect',[{
+        name:'Trace : '+SCHOOLS[trace.school]+' — '+trace.name,img,type:'base',transfer:false,
+        system:{changes:[]},description:'Marqueur visuel de la Trace. Expiration gérée par HooHoo à la fin du prochain tour du lanceur.',
+        flags:{[MODULE_ID]:{[TRACE_MARKER]:true}}
+    }]);
+}
+async function clearTrace(a,updates={}){
+    await a.update({...updates,[path+'.trace']:null});
+    try{await syncTraceMarker(a,null);}catch(e){console.error('HooHoo | Trace marker cleanup',e);}
+}
+function traceDiagnostic(a,w,reason){
+    console.warn('HooHoo | Trace non créée',reason,{actor:a?.uuid,item:w?.item?.uuid,castData:w?.castData,consumption:w?.activity?.consumption?.spellSlot,card:w?.chatCard?.uuid});
+    if(a?.isOwner)ui.notifications.warn('Calligraphie — Trace non créée : '+reason);
+}
+const tokenDocs=collection=>Array.from(collection?.documents??collection??[]).map(t=>t?.document??t).filter(t=>t?.uuid&&t.actor);
+
 const turnKey=c=>c.id+':'+c.round+':'+c.turn;
-const list=w=>w.targets?.documents??[];
+const list=w=>tokenDocs(w.targets);
 const enemy=(s,t)=>s&&t&&s.parent?.id===t.parent?.id&&s.disposition!==0&&t.disposition!==0&&s.disposition!==t.disposition;
 const ally=(s,t)=>s&&t&&s.parent?.id===t.parent?.id&&s.disposition!==0&&s.disposition===t.disposition;
 const near=(s,t,n)=>s&&t&&s.parent?.id===t.parent?.id&&U().tokenUtils.isWithinDistance(s,t,n);
@@ -192,25 +224,46 @@ async function resolveConjunction(a,i,w,c,old,current){
     }
     return true;
 }
-async function cast({document:i,workflow:w}){
-    const entry=sigil(i),a=i?.actor;if(!entry||!isSpell(i)||level(a)<2||w?.item?.uuid!==i.uuid||w.aborted||w.countered||Number(w.castData?.castLevel)<1||U().workflowUtils.isSustainedRoll(w))return;
-    const c=combatFor(a,w);if(!c)return;
-    const ended=Number(state(a).ended??0),ownTurn=c.combatant?.actor?.uuid===a.uuid;
-    const current={...newTrace(entry.school,c.id,ended,ownTurn),name:i.name,sigilId:entry.id,targets:list(w).map(t=>t.uuid),eligible:list(w).filter(t=>U().workflowUtils.getDamageDealt(w,t)>0||w.failedSaves?.documents?.some(x=>x.uuid===t.uuid)).map(t=>t.uuid)};
-    const old=state(a).trace;
-    if(traceLive(old,c.id,ended)&&await resolveConjunction(a,i,w,c,old,current)){
-        // UI-only metadata: animate only an actually resolved conjunction.
-        const from=old.sigilId??SIGILS.find(s=>s.school===old.school&&s.name===old.name)?.id;
-        if(from)current.conjunctionVisual={from,at:Date.now()};
+async function cast(w){
+    if(!w||processed.has(w)||w.aborted||w.countered)return;
+    const a=w.actor??w.item?.actor,i=a?.items?.get(w.item?.id)??w.item,entry=sigil(i);
+    if(!entry||!isCalligraphe(a)||level(a)<2||!a.isOwner)return;
+    // The known managed Sigil identity is sufficient; a legacy spell may have a missing or stale sourceItem.
+    // Never accept a synthetic repeat, free cast, or an activity without a real expenditure.
+    if(U().workflowUtils.isSustainedRoll(w))return;
+    const c=combatFor(a,w);
+    if(!c){traceDiagnostic(a,w,'aucun combat actif contenant le lanceur');return;}
+    const card=w.chatCard;
+    if(!consumedSlot(card?.system?.deltas)){
+        traceDiagnostic(a,w,'aucune dépense d’emplacement détectée dans le message de lancement');return;
     }
-    await a.update({[path+'.trace']:current});
+    const cardId=card?.uuid;
+    if(cardId&&state(a).lastTraceCard===cardId)return;
+    processed.add(w);
+    const ended=Number(state(a).ended??0),ownTurn=c.combatant?.actor?.uuid===a.uuid;
+    const targets=list(w),failed=new Set(tokenDocs(w.failedSaves).map(t=>t.uuid));
+    const current={...newTrace(entry.school,c.id,ended,ownTurn),name:i.name,sigilId:entry.id,targets:targets.map(t=>t.uuid),eligible:targets.filter(t=>U().workflowUtils.getDamageDealt(w,t)>0||failed.has(t.uuid)).map(t=>t.uuid)};
+    const old=state(a).trace;
+    try{
+        if(traceLive(old,c.id,ended)&&await resolveConjunction(a,i,w,c,old,current)){
+            const from=old.sigilId??SIGILS.find(s=>s.school===old.school&&s.name===old.name)?.id;
+            if(from)current.conjunctionVisual={from,at:Date.now()};
+        }
+    }catch(e){console.error('HooHoo | Conjonction',e);ui.notifications.warn('Erreur de Conjonction : vérifiez la console et les ressources.');}
+    // An error in the optional conjunction must not discard the new Trace.
+    const latest=state(a);
+    if(!c.started||!traceLive(current,c.id,Number(latest.ended??0)))return;
+    await a.update({[path+'.trace']:current,...(cardId?{[path+'.lastTraceCard']:cardId}:{})});
+    try{await syncTraceMarker(a,current);}catch(e){console.error('HooHoo | Trace marker',e);}
 }
 export const calligrapheMacros=[
-    {source:MODULE_ID,identifier:'calligraphe-cast',rules:'2024',roll:[{pass:'itemPreItemRoll',macro:preCast,priority:50},{pass:'itemAttackRollConfig',macro:attack,priority:50},{pass:'itemRollFinished',macro:cast,priority:80}]},
+    {source:MODULE_ID,identifier:'calligraphe-cast',rules:'2024',roll:[{pass:'itemPreItemRoll',macro:preCast,priority:50},{pass:'itemAttackRollConfig',macro:attack,priority:50}]},
     {source:MODULE_ID,identifier:'calligraphe-awaken',rules:'2024',roll:[{pass:'itemRollFinished',macro:awaken,priority:50}]},
     {source:MODULE_ID,identifier:'calligraphe-restore',rules:'2024',roll:[{pass:'itemRollFinished',macro:restore,priority:50}]}
 ];
 export function registerCalligrapheHooks(){
+    // Same finished event used by CAT, independent of individual Item macro attachment.
+    Hooks.on('midi-qol.premades.postRollFinished',w=>cast(w).catch(e=>{console.error('HooHoo | Trace',e);ui.notifications.error('Calligraphie : erreur de Trace, voir console.');}));
     // End of previous combatant's turn, with one writer (active GM). Clear traces when a combat ends.
     Hooks.on('updateCombat',(c,changes,options,userId)=>{
         if(game.users.activeGM?.id!==game.user.id||!c.started||!('turn' in changes||'round' in changes))return;
@@ -219,8 +272,9 @@ export function registerCalligrapheHooks(){
         const key=c.id+':'+prev.round+':'+prev.turn;
         const st=state(a);if(st.lastEnded===key)return;
         const ended=Number(st.ended??0)+1;
-        a.update({[path+'.ended']:ended,[path+'.lastEnded']:key,...(!traceLive(st.trace,c.id,ended)?{[path+'.trace']:null}:{})}).catch(console.error);
+        const updates={[path+'.ended']:ended,[path+'.lastEnded']:key};
+        (st.trace&&!traceLive(st.trace,c.id,ended)?clearTrace(a,updates):a.update(updates)).catch(console.error);
     });
-    Hooks.on('deleteCombat',c=>{if(game.users.activeGM?.id!==game.user.id)return;for(const a of new Set(c.combatants.map(x=>x.actor)))if(isCalligraphe(a)&&state(a).trace?.combatId===c.id)a.update({[path+'.trace']:null}).catch(console.error);});
+    Hooks.on('deleteCombat',c=>{if(game.users.activeGM?.id!==game.user.id)return;for(const a of new Set(c.combatants.map(x=>x.actor)))if(isCalligraphe(a)&&state(a).trace?.combatId===c.id)clearTrace(a).catch(console.error);});
     Hooks.on('createActiveEffect',(e)=>{const a=e.parent;if(game.users.activeGM?.id!==game.user.id||!isCalligraphe(a)||!a.statuses.has('incapacitated'))return;const old=a.effects.filter(x=>x.getFlag(MODULE_ID,AWAKE)===true);if(old.length)a.deleteEmbeddedDocuments('ActiveEffect',old.map(x=>x.id)).catch(console.error);});
 }

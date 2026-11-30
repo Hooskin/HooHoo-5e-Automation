@@ -71,3 +71,16 @@
 .hoohoo-calligraphy-dialog p{line-height:1.45;margin:.6rem 0}
 .hoohoo-calligraphy-dialog .rule{border-top:1px solid #8e826547;margin-top:12px;padding-top:8px}
 .hoohoo-calligraphy-dialog h4{font:18px Georgia,serif;margin:3px 0;color:var(--ink)}
+
+.hoohoo-calligraphy .resource-edit{font:20px Georgia,serif!important;width:auto;min-height:0;padding:2px 6px;border:1px solid #a692745e;border-radius:4px;background:transparent;color:var(--ink);box-shadow:none}
+.hoohoo-calligraphy .resource-edit i{font-size:10px;opacity:.65}
+.hoohoo-calligraphy .resource-edit:hover{background:#a6927422}
+.hoohoo-calligraphy .awake-meter .brush-control{opacity:1}
+.hoohoo-calligraphy .flow-dry .ink-drop{display:none!important}
+.hoohoo-calligraphy .flow-low .ink-drop{animation-duration:4.8s}
+.hoohoo-calligraphy .flow-low .ink-drop.second{display:none}
+.hoohoo-calligraphy .flow-full .ink-drop{animation-duration:1.55s}
+.hoohoo-calligraphy .flow-full .ink-drop.second{animation-delay:-.775s}
+.hoohoo-calligraphy .petal.compatible{stroke-width:2.2;stroke-dasharray:5 4;stroke-opacity:1;filter:drop-shadow(0 0 2px #6b8869)}
+.hoohoo-calligraphy .node.compatible:not(.active) img{filter:drop-shadow(0 0 3px #73906b)}
+.hoohoo-calligraphy .compatible-label{color:#536d3d;font-weight:bold}

@@ -1,6 +1,6 @@
 import {MODULE_ID} from '../../core/constants.mjs';
 import {SIGILS,TECHNIQUES,SCHOOLS,sigilMax,techniqueMax,traceLive} from './rules.mjs';
-import {isCalligraphe,level,state,ink,available,known,sigil,initialize,chooseSigils,chooseTechniques,absorbSlot,awakened,legacyClass,techniquesKnown} from './core.mjs';
+import {isCalligraphe,level,state,ink,available,known,sigil,initialize,chooseSigils,chooseTechniques,absorbSlot,awakened,legacyClass,techniquesKnown,setRemaining} from './core.mjs';
 import {canonicalItem} from './legacy.mjs';
 import {esc,renderRosace,renderSigilDetail} from './rosace.mjs';
 let registered=false;
@@ -20,7 +20,7 @@ function render(a){
     const {trace,used}=live(a),awake=awakened(a),awakeItem=a.items.find(i=>canonicalItem(i)==='calligraphe-encrage'),awakeMax=Number(awakeItem?.system.uses?.max??0),awakeRemaining=Math.max(0,awakeMax-Number(awakeItem?.system.uses?.spent??0));
     const sigilDraft=v.sigilsDraft??selected,techDraft=v.techDraft??tech;
     const rows=edit?Object.entries(SCHOOLS).map(([id,name])=>'<section class="calligraphy-school" data-school="'+id+'"><h4>'+esc(name)+'</h4>'+SIGILS.filter(s=>s.school===id).map(s=>'<label class="calligraphy-row"><input type="checkbox" data-sigil="'+s.id+'" '+(sigilDraft.has(s.id)?'checked':'')+'><span>'+esc(s.name)+'</span></label>').join('')+'</section>').join(''):'';
-    const art=renderRosace({actor:a,items:items.map(i=>({...sigil(i),name:i.name,itemId:i.id})),selected:v.selected,trace,awake,inkAvailable:available(a),inkMaximum:pool?.system.uses?.max??0,awakeItem,awakeRemaining,awakeMax,awakeDisabled:v.busy||!a.isOwner||!awakeItem||awake||awakeRemaining<1||a.statuses?.has('incapacitated')||!awakeItem.system.activities?.size,motion:v.motion,used,busy:v.busy});
+    const art=renderRosace({actor:a,items:items.map(i=>({...sigil(i),name:i.name,itemId:i.id})),selected:v.selected,trace,awake,inkAvailable:available(a),inkMaximum:pool?.system.uses?.max??0,inkItem:pool,awakeItem,awakeRemaining,awakeMax,awakeDisabled:v.busy||!a.isOwner||!awakeItem||awake||awakeRemaining<1||a.statuses?.has('incapacitated')||!awakeItem.system.activities?.size,motion:v.motion,used,busy:v.busy});
     return '<div class="hoohoo-calligraphy"><header><h2>Calligraphie</h2><small>Niveau '+l+' · '+selected.size+' / '+sigilMax(l)+' Sigils de progression</small></header>'+art+
     (pool&&a.isOwner?'<div class="calligraphy-row"><select data-slot aria-label="Niveau de l’emplacement">'+Array.from({length:9},(_,i)=>i+1).filter(n=>a.system.spells['spell'+n]?.value>0).map(n=>'<option value="'+n+'">Niveau '+n+'</option>').join('')+'</select>'+btn('absorb','Absorber un emplacement')+'</div>':'')+
     '<details data-progression'+(v.progressOpen?' open':'')+'><summary>Progression, techniques et gestion</summary>'+
@@ -83,6 +83,13 @@ function wire(root,a){
                     const i=a.items.get(id);
                     if(a.isOwner&&i&&canonicalItem(i)==='calligraphe-encrage'&&!awakened(a)&&!a.statuses?.has('incapacitated')&&Number(i.system.uses.max)>Number(i.system.uses.spent))await [...i.system.activities][0]?.use();
                     return;
+                }
+                case 'resource':{
+                    const item=a.items.get(id);if(!a.isOwner||!item)break;
+                    const max=Number(item.system.uses.max),remaining=Math.max(0,max-Number(item.system.uses.spent));
+                    const n=await foundry.applications.api.DialogV2.wait({window:{title:'Modifier '+item.name},position:{width:320},rejectClose:false,content:'<div class="form-group"><label>Quantité restante (max. '+max+')</label><input name="remaining" type="number" min="0" max="'+max+'" step="1" value="'+remaining+'" required></div>',buttons:[{action:'save',label:'Valider',default:true,callback:(_e,b)=>{const input=b.form.elements.remaining;return input.value.trim()===''?NaN:Number(input.value);}},{action:'cancel',label:'Annuler',callback:()=>null}]});
+                    if(n!==null&&n!==undefined&&n!==false)await setRemaining(a,id,n);
+                    break;
                 }
                 case 'init':{const n=await initialize(a);if(legacyClass(a))ui.notifications.info(n+' Items rattachés à HooHoo.');break;}
                 case 'sigils':await chooseSigils(a,[...root.querySelectorAll('[data-sigil]:checked')].map(e=>e.dataset.sigil));v.sigilsDraft=null;break;

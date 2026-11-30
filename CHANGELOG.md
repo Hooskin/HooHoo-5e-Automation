@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.4 — Trace diagnostics and live resources
+- Read completed Midi-QOL workflows independently of attached CAT macros; require actual native spell-slot expenditure.
+- Visual Trace marker on caster, compatible known petals, explicit skipped-Trace diagnostics.
+- Edit current ink and awakening uses directly; brush flow varies with remaining uses.
+
 ## 0.9.3 — Sigil dialogs and Oppression
 - Replace the permanent spell detail pane with a native DialogV2 on clicking a petal; native cast and item sheet actions.
 - Uppercase Sigil names using Google Fonts Reggae One with local fallback; keep styles scoped.
