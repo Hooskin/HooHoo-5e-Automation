@@ -25,7 +25,7 @@ test('Damage overflow and HP restoration',()=>{
 test('Native CAT pack has three activities and no consumption',()=>{
     const p=JSON.parse(readFileSync('packData/homebrew/change-shape.json','utf8'));
     assert.equal(p._id.length,16);assert.equal(p._key,'!items!'+p._id);
-    assert.deepEqual(Object.values(p.system.activities).map(a=>a.identifier),Object.keys(FORMS).map(k=>'hoo-dragon-'+k));
+    assert.deepEqual(Object.values(p.system.activities).map(a=>a.visibility.identifier),Object.keys(FORMS).map(k=>'hoo-dragon-'+k));
     for(const a of Object.values(p.system.activities)){assert.equal(a._id.length,16);assert.equal(a.consumption.spellSlot,false);}
     assert.equal(p.flags.cat.automation.sourceType,'class:dragon');
 });
@@ -49,4 +49,15 @@ test('Artwork changes preserve ring style and support distinct subject paths',as
     assert.deepEqual(artworkOverrides({token:'dragon.webp',subject:'subject.webp',scale:1.2}),{'token.texture.src':'dragon.webp','token.ring.subject.texture':'subject.webp','token.ring.subject.scale':1.2});
     assert.deepEqual(artworkOverrides(null),{});
     assert.throws(()=>normalizeArtwork({scale:0}));
+});
+
+test('Resolve all three forms after D&D5e drops unsupported top-level identifiers',async()=>{
+    const {activityForm,FORM_ACTIVITIES}=await import('../scripts/homebrew/dragon/rules.mjs');
+    for(const [id,form] of Object.entries(FORM_ACTIVITIES)){
+        assert.equal(activityForm({_id:id,type:'utility',visibility:{level:{}},midiProperties:{identifier:''}}),form);
+        assert.equal(activityForm({id,identifier:'',visibility:{}}),form);
+        assert.equal(activityForm({id:'anotherActivity',visibility:{identifier:'hoo-dragon-'+form}}),form);
+    }
+    assert.equal(activityForm({id:'unknown',name:'Commoner Form'}),null);
+    assert.equal(activityForm(undefined),null);
 });

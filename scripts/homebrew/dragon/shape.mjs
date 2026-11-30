@@ -1,5 +1,5 @@
 import {MODULE_ID} from '../../core/constants.mjs';
-import {FORMS,hiddenIds,shapeStats,overflowDamage,restoreHP,normalizeArtwork,artworkOverrides} from './rules.mjs';
+import {FORMS,hiddenIds,shapeStats,overflowDamage,restoreHP,normalizeArtwork,artworkOverrides,activityForm} from './rules.mjs';
 const KEY='dragonShape',CONFIG_KEY='dragonShapeConfig',EFFECT='dragonForm',ID='HooDragonShape01';
 const lock=new Set(), recovery=new Set();
 const getClass=a=>a?.items?.find(i=>i.type==='class'&&i.system.identifier==='dragon'&&i.system.source?.book==='MCII');
@@ -83,10 +83,16 @@ export async function configureDragon(a,images){
     await a.setFlag(MODULE_ID,CONFIG_KEY,next);
     if(state(a)?.form)await upsertEffect(a,state(a).form);
 }
-async function use({document:item,workflow:w}){
-    if(!isChangeShape(item)||w.item?.uuid!==item.uuid)return;
-    const form=w.activity?.identifier?.replace(/^hoo-dragon-/,'');
-    if(Object.hasOwn(FORMS,form))await changeForm(item.actor,form);
+export async function use({document:item,workflow:w}){
+    if(!isChangeShape(item)||w?.item?.uuid!==item.uuid)return;
+    const form=activityForm(w.activity);
+    if(!form){
+        ui.notifications.warn('HooHoo: unrecognized Change Shape activity. Check the automation.');
+        console.warn('HooHoo | Change Shape: unrecognized activity',w.activity?.id,w.activity?.identifier,w.activity?.visibility?.identifier);
+        return;
+    }
+    try{await changeForm(item.actor,form);}
+    catch(error){console.error('HooHoo | Change Shape failed',error);ui.notifications.error('Change Shape failed: '+error.message);throw error;}
 }
 export const dragonMacros=[{source:MODULE_ID,identifier:'dragon-change-shape',rules:'2014',roll:[{pass:'itemRollFinished',macro:use,priority:50}]}];
 const report=e=>console.error('HooHoo | Dragon Change Shape',e);

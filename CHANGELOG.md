@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.4
+- Fix silent Dragon Change Shape failure after CAT installation: resolve form using stable activity IDs and native visibility.identifier; support already-installed 0.8.1 activities without reimport.
+- Report unrecognized activities and transformation exceptions explicitly; add regression tests based on serialized D&D5e 6.1 activity structure.
+
 ## 0.8.3
 - Replace nonexistent dragon.svg icon; repair existing HooHoo Change Shape item artwork on GM ready, preserving custom icons.
 

@@ -50,3 +50,20 @@ export function artworkOverrides(value){
     if(art.scale!=null)changes['token.ring.subject.scale']=art.scale;
     return changes;
 }
+
+export const FORM_ACTIVITIES=Object.freeze({
+    HooDragonAct0001:'commoner',
+    HooDragonAct0002:'enhanced',
+    HooDragonAct0003:'dragon'
+});
+/** IDs survive D&D5e 6.1 serialization and CAT replacement; visibility.identifier is the native optional identifier. */
+export function activityForm(activity){
+    const id=activity?.id??activity?._id;
+    if(Object.hasOwn(FORM_ACTIVITIES,id))return FORM_ACTIVITIES[id];
+    for(const key of [activity?.visibility?.identifier,activity?.identifier,activity?.midiProperties?.identifier]){
+        if(typeof key!=='string'||!key.startsWith('hoo-dragon-'))continue;
+        const form=key.slice('hoo-dragon-'.length);
+        if(Object.hasOwn(FORMS,form))return form;
+    }
+    return null;
+}

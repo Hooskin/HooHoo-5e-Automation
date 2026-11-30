@@ -24,7 +24,6 @@
       "HooDragonAct0001": {
         "_id": "HooDragonAct0001",
         "name": "Commoner Form",
-        "identifier": "hoo-dragon-commoner",
         "type": "utility",
         "activation": {
           "type": "action",
@@ -52,12 +51,14 @@
         "roll": {
           "prompt": false,
           "visible": false
+        },
+        "visibility": {
+          "identifier": "hoo-dragon-commoner"
         }
       },
       "HooDragonAct0002": {
         "_id": "HooDragonAct0002",
         "name": "Enhanced Form",
-        "identifier": "hoo-dragon-enhanced",
         "type": "utility",
         "activation": {
           "type": "action",
@@ -85,12 +86,14 @@
         "roll": {
           "prompt": false,
           "visible": false
+        },
+        "visibility": {
+          "identifier": "hoo-dragon-enhanced"
         }
       },
       "HooDragonAct0003": {
         "_id": "HooDragonAct0003",
         "name": "True Dragon Form",
-        "identifier": "hoo-dragon-dragon",
         "type": "utility",
         "activation": {
           "type": "action",
@@ -118,6 +121,9 @@
         "roll": {
           "prompt": false,
           "visible": false
+        },
+        "visibility": {
+          "identifier": "hoo-dragon-dragon"
         }
       }
     }
@@ -127,7 +133,7 @@
     "cat": {
       "automation": {
         "source": "hoohoo-5e-automation",
-        "version": "0.8.3",
+        "version": "0.8.4",
         "sourceType": "class:dragon"
       },
       "macros": {
