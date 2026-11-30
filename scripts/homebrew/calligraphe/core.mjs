@@ -1,6 +1,7 @@
 import {MODULE_ID} from '../../core/constants.mjs';
 import {SIGILS,TECHNIQUES,inkMax,sigilMax,techniqueMax,restoreMax,validateKnowledge,conjunction,CONJUNCTIONS,newTrace,traceLive} from './rules.mjs';
 import {consumedSlot,usesSpent} from './trace-state.mjs';
+import {traceMarkerData} from './trace-marker.mjs';
 import {oppressionEffect} from './oppression.mjs';
 import {CLASS_IDS,LEGACY_CLASS,LEGACY_MODULE,LEGACY_RECORDS,legacyItem,canonicalItem,existingTechniqueIds,mappedActivities} from './legacy.mjs';
 export const PACK=MODULE_ID+'.homebrew';
@@ -168,12 +169,8 @@ async function syncTraceMarker(a,trace){
     const markers=a.effects.filter(e=>e.getFlag(MODULE_ID,TRACE_MARKER)===true);
     if(markers.length)await U().documentUtils.deleteEmbeddedDocuments(a,'ActiveEffect',markers.map(e=>e.id));
     if(!trace)return;
-    const img='modules/'+MODULE_ID+'/styles/calligraphe-assets/'+trace.sigilId+'.webp';
-    await U().documentUtils.createEmbeddedDocuments(a,'ActiveEffect',[{
-        name:'Trace : '+SCHOOLS[trace.school]+' — '+trace.name,img,type:'base',transfer:false,
-        system:{changes:[]},description:'Marqueur visuel de la Trace. Expiration gérée par HooHoo à la fin du prochain tour du lanceur.',
-        flags:{[MODULE_ID]:{[TRACE_MARKER]:true}}
-    }]);
+    const created=await U().documentUtils.createEmbeddedDocuments(a,'ActiveEffect',[traceMarkerData(trace)]);
+    if(!created?.length)console.warn('HooHoo | Marqueur de Trace non créé',a.uuid,trace.school);
 }
 async function clearTrace(a,updates={}){
     await a.update({...updates,[path+'.trace']:null});

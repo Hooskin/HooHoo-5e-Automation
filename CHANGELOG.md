@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.5 — Trace icons and Tourment FX
+- Fix missing school-label dependency in the decorative Trace effect; use packaged high-contrast school badges and explicit token icon visibility.
+- Strengthen Effroi shadow wisps, Regard focus reticle and Étreinte rotating chains, without changing spell mechanics.
+
 ## 0.9.4 — Trace diagnostics and live resources
 - Read completed Midi-QOL workflows independently of attached CAT macros; require actual native spell-slot expenditure.
 - Visual Trace marker on caster, compatible known petals, explicit skipped-Trace diagnostics.

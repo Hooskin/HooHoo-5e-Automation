@@ -84,3 +84,17 @@
 .hoohoo-calligraphy .petal.compatible{stroke-width:2.2;stroke-dasharray:5 4;stroke-opacity:1;filter:drop-shadow(0 0 2px #6b8869)}
 .hoohoo-calligraphy .node.compatible:not(.active) img{filter:drop-shadow(0 0 3px #73906b)}
 .hoohoo-calligraphy .compatible-label{color:#536d3d;font-weight:bold}
+
+/* Stronger outer silhouettes; keep original glyph layer intact. */
+.hoohoo-calligraphy .node[data-id="effroi"] .sigil-fx,
+.hoohoo-calligraphy .node[data-id="regard"] .sigil-fx,
+.hoohoo-calligraphy .node[data-id="etreinte"] .sigil-fx{inset:-25%;filter:drop-shadow(0 0 2px #62834370)}
+.hoohoo-calligraphy .fear-wisp{transform-box:fill-box;transform-origin:50% 100%;animation:hh-call-fear-wisp 1.3s ease-in-out infinite alternate}
+.hoohoo-calligraphy .watch-ring{transform-origin:50% 50%;animation:hh-call-orbit 8s linear infinite}
+.hoohoo-calligraphy .watch-lock{transform-origin:50% 50%;animation:hh-call-watch-lock 2s ease-in-out infinite}
+.hoohoo-calligraphy .torment-wave{animation-duration:1.9s}
+.hoohoo-calligraphy .binding-orbit{transform-origin:50% 50%;animation:hh-call-orbit 7s linear infinite}
+.hoohoo-calligraphy .binding-claws{transform-origin:50% 50%;animation:hh-call-bind 1.7s ease-in-out infinite}
+@keyframes hh-call-fear-wisp{0%{transform:scale(.82,.72) skewX(-5deg);opacity:.7}100%{transform:scale(1.13,1.22) skewX(7deg);opacity:1}}
+@keyframes hh-call-watch-lock{0%,100%{transform:scale(1.05);opacity:.82}45%{transform:scale(.89);opacity:1}65%{transform:scale(1);opacity:1}}
+@keyframes hh-call-bind{0%,100%{transform:scale(1.06)}50%{transform:scale(.92)}}

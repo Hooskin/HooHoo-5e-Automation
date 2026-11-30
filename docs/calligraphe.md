@@ -30,3 +30,7 @@ Click a petal to inspect its Sigil in a native dialog. No permanent description 
 
 ## 0.9.4
 Trace now listens to the Midi-QOL finished hook used by CAT, independently of per-item registration; native chat-card actor deltas must show a spent spell slot. A warning and console diagnostic indicate missing combat or missing consumption. Trace remains combat-only and the actor flag remains authoritative. Its non-modifying Active Effect is a visual marker only and is removed by the existing turn/combat cleanup. Editing current resources writes only native spent uses, preserving max/recovery. Known compatible petals are highlighted subject to ink/turn availability; legal targets still checked during resolution. Test full Midi workflow, actual slot consumption, legacy item, missed attack, declined/accepted conjunction, expiry and resource changes in Foundry. No live Foundry test performed.
+
+
+## 0.9.5
+Decorative Trace markers use separate packaged high-contrast SVG badges for each Écrit. The marker helper imports SCHOOLS directly, fixing the missing reference in 0.9.4. The next valid Sigil cast refreshes existing HooHoo Trace markers. The authoritative flag, duration logic and Conjunction mechanics are unchanged. Tourment animations use stronger outer silhouettes; original WEBP calligraphy remains unchanged. Verify icons and animation visibility in Foundry V14 (including the token HUD).
